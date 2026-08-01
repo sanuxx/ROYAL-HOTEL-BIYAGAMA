@@ -3,451 +3,2238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Royal Hotel Demo</title>
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+    <title>Royal Hotel Biyagama | Affordable & Comfortable Family Hotel</title>
+    <meta name="description" content="Welcome to Royal Hotel Biyagama. Clean, budget-friendly AC rooms, authentic local Sri Lankan dining, free Wi-Fi, and warm hospitality at 540/A/2 Samurdhi Mawatha, Biyagama.">
+    <meta name="keywords" content="Royal Hotel Biyagama, budget hotel Biyagama, affordable accommodation Biyagama, family hotel Sri Lanka, BOI Biyagama rooms, cheap hotel Biyagama">
+    <meta name="theme-color" content="#8B0000">
+
+    <!-- Favicon (inline SVG — gold "R" crest, no extra file needed) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%238B0000'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='bold' text-anchor='middle' fill='%23D4AF37'%3ER%3C/text%3E%3C/svg%3E">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Royal Hotel Biyagama">
+    <meta property="og:title" content="Royal Hotel Biyagama | Affordable & Comfortable Family Hotel">
+    <meta property="og:description" content="Clean, budget-friendly AC rooms, authentic local Sri Lankan dining, free Wi-Fi, and warm hospitality at 540/A/2 Samurdhi Mawatha, Biyagama.">
+    <meta property="og:image" content="royal-hotel-exterior.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Royal Hotel Biyagama | Affordable & Comfortable Family Hotel">
+    <meta name="twitter:description" content="Clean, budget-friendly AC rooms, authentic local Sri Lankan dining, free Wi-Fi, and warm hospitality in Biyagama.">
+    <meta name="twitter:image" content="royal-hotel-exterior.jpg">
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LodgingBusiness",
+        "name": "Royal Hotel Biyagama",
+        "description": "Clean, budget-friendly AC rooms, authentic local Sri Lankan dining, free Wi-Fi, and warm hospitality in Biyagama.",
+        "image": "royal-hotel-exterior.jpg",
+        "telephone": "+94112487828",
+        "priceRange": "Rs. 4,500 - Rs. 8,500",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "540/A/2 Samurdhi Mawatha",
+            "addressLocality": "Biyagama",
+            "postalCode": "11670",
+            "addressCountry": "LK"
+        },
+        "amenityFeature": [
+            { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi" },
+            { "@type": "LocationFeatureSpecification", "name": "Air Conditioning" },
+            { "@type": "LocationFeatureSpecification", "name": "Free Parking" },
+            { "@type": "LocationFeatureSpecification", "name": "24-Hour Front Desk" },
+            { "@type": "LocationFeatureSpecification", "name": "On-site Restaurant" }
+        ]
+    }
+    </script>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Remix / Font Awesome Icons (Loaded via CDN for clean vanilla UI) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
-        /* --- CORE VARIABLES --- */
+        /* --- CSS DESIGN SYSTEM & VARIABLES --- */
         :root {
-            /* GLOBAL THEME: Luxury Red */
-            --primary-gold: #D90429; 
-            --secondary-gold: #9D0208;
-            --dark-bg: #1a1a1a;
-            --text-dark: #2c2c2c;
-            --text-light: #f8f9fa;
-            --glass-bg: rgba(255, 255, 255, 0.9);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --gradient-gold: linear-gradient(135deg, #D90429 0%, #EF233C 100%); /* Red Gradient */
+            --primary-red: #8B0000;      /* Deep Red */
+            --primary-red-hover: #700000;
+            --accent-gold: #D4AF37;     /* Gold Accent */
+            --accent-gold-light: #F4E4BA;
+            --secondary-dark: #222222;   /* Dark Gray / Charcoal */
+            --text-muted: #555555;
+            --bg-cream: #FAF8F5;        /* Light Cream */
+            --bg-white: #FFFFFF;
+            --border-color: #E8E2D5;
             
-            /* Gold Gradient for specific elements */
-            --gold-gradient-original: linear-gradient(135deg, #D4AF37 0%, #F2D06B 100%);
-
-            --font-heading: 'Playfair Display', serif;
-            --font-body: 'Lato', sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 25px rgba(0,0,0,0.08);
+            --shadow-lg: 0 15px 35px rgba(139,0,0,0.12);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 24px;
         }
 
-        /* --- GLOBAL STYLES --- */
+        /* --- GLOBAL RESET & BASE STYLES --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
         body {
             font-family: var(--font-body);
-            color: var(--text-dark);
+            background-color: var(--bg-cream);
+            color: var(--secondary-dark);
+            line-height: 1.6;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
         }
 
         h1, h2, h3, h4, h5, h6 {
             font-family: var(--font-heading);
             font-weight: 700;
+            color: var(--secondary-dark);
+            line-height: 1.25;
         }
 
-        .custom-padding { padding: 100px 0; }
-        .custom-padding-footer { padding: 80px 0 30px; }
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
 
-        /* --- PRELOADER --- */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        picture {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        ::selection {
+            background: var(--primary-red);
+            color: #FFFFFF;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        .btn:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 3px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        /* --- UI COMPONENTS & BADGES --- */
+        .badge-budget {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--accent-gold);
+            color: #7A6000;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-top: 14px;
+            margin-bottom: 15px;
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            color: var(--primary-red);
+        }
+
+        .text-center .badge-budget + .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            margin: 18px auto 0 auto;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--primary-red), var(--accent-gold));
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 50px auto;
+        }
+
+        .text-center { text-align: center; }
+
+        /* --- SMALL REUSABLE UTILITIES (replace one-off inline styles) --- */
+        .section-alt-bg { background-color: var(--bg-white); }
+        .btn-block { width: 100%; }
+        .self-start { align-self: flex-start; }
+        .badge-inline { align-self: flex-start; margin-bottom: 12px; }
+        .room-badge-gold { background: var(--accent-gold); color: var(--secondary-dark); }
+        .icon-whatsapp { color: #25D366; }
+        .room-meta { font-size: 0.82rem; color: var(--text-muted); }
+        .form-status { margin-top: 14px; font-size: 0.88rem; text-align: center; display: none; }
+        .footer-contact-line { font-size: 0.9rem; margin-bottom: 8px; }
+        .footer-contact-line:last-child { margin-bottom: 0; }
+        .footer-contact-line i { color: var(--accent-gold); }
+        .preloader-title { color: var(--primary-red); font-family: var(--font-heading); font-size: 1.2rem; }
+        .preloader-subtitle { color: var(--text-muted); font-size: 0.85rem; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: var(--bg-white);
+            border: 2px solid var(--primary-red);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-red-hover);
+            border-color: var(--primary-red-hover);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            color: var(--secondary-dark);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-outline-gold:hover {
+            background-color: var(--accent-gold);
+            color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #FFFFFF;
+            border: 2px solid #25D366;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1EBE5D;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        /* --- PRELOADER & SCROLL PROGRESS --- */
         #preloader {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: #fff;
-            z-index: 9999;
+            background: var(--bg-cream);
+            z-index: 99999;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.5s ease;
-        }
-        .loading-text {
-            font-family: var(--font-heading);
-            font-size: 2rem;
-            color: var(--primary-gold);
-            animation: pulse 1.5s infinite;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
         }
 
-        /* --- NAVBAR --- */
-        .custom-navbar {
-            padding: 20px 0;
-            transition: all 0.3s ease;
-            background: transparent;
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--accent-gold-light);
+            border-top: 5px solid var(--primary-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
         }
-        .custom-navbar.scrolled {
-            background: rgba(255, 255, 255, 0.95);
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), var(--accent-gold));
+            width: 0%;
+            z-index: 10001;
+            transition: width 0.1s linear;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 24px;
+            left: 0; width: 100%;
+            z-index: 1000;
+            padding: 0 24px;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            top: 14px;
+        }
+
+        /* Floating white pill that sits inside the hero card */
+        .nav-wrapper {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 50px;
+            padding: 9px 9px 9px 28px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.18);
             backdrop-filter: blur(10px);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            padding: 15px 0;
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
         }
-        .brand-text {
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #fff;
+
+        .navbar.scrolled .nav-wrapper {
+            box-shadow: 0 14px 40px rgba(0,0,0,0.24);
         }
-        .custom-navbar.scrolled .brand-text, 
-        .custom-navbar.scrolled .nav-link {
-            color: var(--text-dark) !important;
+
+        /* CENTER: nav links */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            justify-content: center;
         }
+
         .nav-link {
-            color: #fff !important;
+            font-size: 0.88rem;
             font-weight: 500;
-            margin: 0 10px;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
             position: relative;
+            padding: 4px 0;
+            text-transform: capitalize;
         }
+
         .nav-link::after {
             content: '';
             position: absolute;
-            width: 0; height: 2px;
-            bottom: 0; left: 0;
-            background-color: var(--primary-gold);
-            transition: width 0.3s;
+            bottom: -2px; left: 0; width: 0%; height: 1.5px;
+            background-color: var(--primary-red);
+            transition: var(--transition);
         }
-        .nav-link:hover::after { width: 100%; }
 
-        /* --- HERO SECTION --- */
-        .hero-section {
-            height: 100vh;
-            background: url('IMG_4150.jpg') no-repeat center center/cover;
-            position: relative;
-            color: white;
+        .nav-link:hover { color: var(--secondary-dark); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link.active { color: var(--secondary-dark); font-weight: 600; }
+
+        /* LEFT: brand name */
+        .brand-logo {
+            text-align: left;
+            justify-self: start;
+        }
+
+        .brand-logo h2 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .brand-stars {
+            display: flex;
+            justify-content: flex-start;
+            gap: 3px;
+            margin-top: 4px;
+        }
+
+        .brand-stars i {
+            font-size: 0.5rem;
+            color: var(--accent-gold);
+        }
+
+        /* RIGHT: CTA */
+        .nav-cta {
             display: flex;
             align-items: center;
+            justify-content: flex-end;
         }
-        .hero-overlay {
+
+        .btn-nav-reservation {
+            border: none;
+            background: var(--secondary-dark);
+            color: #FFFFFF;
+            padding: 12px 26px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-nav-reservation:hover {
+            background: var(--primary-red);
+            color: #FFFFFF;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.6rem;
+            color: var(--secondary-dark);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION (FLOATING CARD STYLE) --- */
+        .hero {
+            position: relative;
+            margin: 24px;
+            height: calc(100vh - 48px);
+            min-height: 600px;
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            background: #0A0505;
+            color: #FFFFFF;
+            overflow: hidden;
+        }
+
+        /* Slow Ken Burns background layer */
+        .hero-bg {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+            inset: -2%;
+            background: url('royal-hotel-exterior.jpg') center/cover no-repeat;
+            background: image-set(url('royal-hotel-exterior.webp') type('image/webp'), url('royal-hotel-exterior.jpg') type('image/jpeg')) center/cover no-repeat;
+            z-index: 0;
+            /* tame the photo's yellow cast so it sits with the brand palette */
+            filter: saturate(0.85) brightness(1.05) contrast(1.03);
+            animation: heroZoom 22s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        @keyframes heroZoom {
+            from { transform: scale(1); }
+            to   { transform: scale(1.12); }
+        }
+
+        /* Mostly-clear top, darkening toward the bottom where the copy sits */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(10, 4, 4, 0.10) 0%,
+                rgba(10, 4, 4, 0.06) 42%,
+                rgba(8, 3, 3, 0.50) 74%,
+                rgba(0, 0, 0, 0.82) 100%
+            );
             z-index: 1;
         }
-        .hero-content {
+
+        /* Soft vignette anchored bottom-left, behind the headline */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 85% 60% at 22% 92%, rgba(0,0,0,0.45) 0%, transparent 62%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Bottom-anchored content, split headline (left) / copy+CTA (right) */
+        .hero-main {
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
             position: relative;
             z-index: 2;
-        }
-        .hero-badge .badge-text {
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(5px);
-            padding: 8px 20px;
-            border-radius: 50px;
-            border: 1px solid rgba(255,255,255,0.3);
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-        }
-        .hero-title {
-            font-size: 4.5rem;
-            line-height: 1.1;
-        }
-        
-        /* Gold Gradient Text for "World's Finest Hotel" */
-        .gradient-text {
-            background: var(--gold-gradient-original);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        .hero-subtitle { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.9; }
-
-        /* --- BUTTONS --- */
-        .gradient-btn, .gradient-btn-gold {
-            background: var(--gradient-gold);
-            border: none;
-            color: #fff;
-            border-radius: 50px;
-            padding: 10px 30px;
-            font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .gradient-btn:hover, .gradient-btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(217, 4, 41, 0.4);
-            color: #fff;
-        }
-        .btn-glass {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255,255,255,0.4);
-            border-radius: 50px;
-            color: #fff;
-            transition: all 0.3s;
-        }
-        .btn-glass:hover {
-            background: #fff;
-            color: var(--text-dark);
+            padding: 0 48px 56px;
         }
 
-        /* --- ABOUT & FEATURES --- */
-        .section-badge {
-            display: block;
-            color: var(--primary-gold);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.9rem;
+        .hero-bottom-row {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            align-items: end;
+            gap: 40px;
+            width: 100%;
+        }
+
+        /* Staggered entrance */
+        .hero-reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            animation: heroReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes heroReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-headline {
+            font-size: clamp(2.1rem, 4.4vw, 3.6rem);
             font-weight: 700;
-            margin-bottom: 10px;
-        }
-        .text-gradient {
-            background: var(--gradient-gold); 
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-        .feature-item { display: flex; align-items: start; gap: 15px; }
-        .feature-icon {
-            width: 50px; height: 50px;
-            border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem;
-            color: #fff;
-            flex-shrink: 0;
-        }
-        /* CHANGED: All feature icons now use the gold gradient */
-        .bg-gold, .bg-emerald, .bg-sapphire, .bg-ruby { 
-            background: var(--gold-gradient-original) !important; 
+            color: #FFFFFF;
+            line-height: 1.12;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.7);
+            animation-delay: 0.1s;
         }
 
-        /* --- IMAGES & GALLERY --- */
-        .gallery-grid { display: flex; gap: 20px; height: 500px; }
-        .gallery-item-large { flex: 1.5; position: relative; overflow: hidden; border-radius: 15px; }
-        .gallery-items-small { flex: 1; display: flex; flex-direction: column; gap: 20px; }
-        .gallery-item-small { flex: 1; position: relative; overflow: hidden; border-radius: 15px; }
-        
-        .gallery-item img, .gallery-item-large img, .gallery-item-small img {
-            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
+        .hero-headline em {
+            font-style: normal;
+            display: block;
+            background: linear-gradient(120deg, #FFF6E0 0%, #F4E4BA 40%, #E8C761 75%, #F4E4BA 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--accent-gold);
+            /* gradient text drops the parent text-shadow — restore separation */
+            filter: drop-shadow(0 3px 16px rgba(0,0,0,0.85));
         }
-        .gallery-item:hover img, .gallery-item-large:hover img, .gallery-item-small:hover img {
-            transform: scale(1.05);
+
+        .hero-side {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
         }
-        
-        /* --- CARDS (Rooms) --- */
-        .room-card {
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.88);
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            line-height: 1.6;
+            max-width: 380px;
+            text-shadow: 0 2px 14px rgba(0,0,0,0.7);
+            animation-delay: 0.25s;
+        }
+
+        .hero-actions {
+            animation-delay: 0.4s;
+        }
+
+        .hero-actions .btn {
+            padding: 13px 28px;
+            font-size: 0.9rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-bg { animation: none; }
+            .hero-reveal { opacity: 1; transform: none; animation: none; }
+        }
+
+        /* --- BOTTOM RESERVATION BAR (pinned to bottom of hero) --- */
+        .hero-booking-bar {
+            position: relative;
+            z-index: 2;
+            background: rgba(10, 5, 5, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 0;
+        }
+
+        .booking-bar-inner {
+            display: grid;
+            grid-template-columns: auto 1fr 1fr auto;
+            align-items: stretch;
+            min-height: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .booking-label {
+            display: flex;
+            align-items: center;
+            padding: 0 30px 0 10px;
+            border-right: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .booking-label h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .booking-field {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 15px 30px;
+            border-right: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .booking-field label {
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.55);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        /* Date field */
+        .booking-date-display {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            cursor: pointer;
             border: none;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: transform 0.3s;
+            background: transparent;
+            color: #FFFFFF;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0;
+            width: 100%;
         }
-        .room-card:hover { transform: translateY(-5px); }
-        .object-cover { object-fit: cover; }
-        .custom-price-color { color: var(--primary-gold); font-family: var(--font-heading); }
-        
-        /* --- SERVICE CARDS (Exclusive Experiences) --- */
-        .service-card-icon {
-            background: #fff; /* Default White */
-            padding: 40px 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            transition: 0.3s;
+
+        .booking-date-display::-webkit-calendar-picker-indicator {
+            filter: invert(1) opacity(0.5);
+            cursor: pointer;
+        }
+
+        /* Counter (adults / children) */
+        .booking-counter {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .counter-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.25);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .counter-btn:hover {
+            background: var(--accent-gold);
+            color: #111;
+        }
+
+        .counter-val {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            min-width: 18px;
             text-align: center;
         }
-        .service-card-icon:hover { transform: translateY(-10px); }
-        
-        /* Icons: Gold by default */
-        .service-card-icon .service-icon-large {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            /* Gold Gradient for Icon */
-            background: var(--gold-gradient-original);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+
+        /* CTA button */
+        .booking-cta {
+            display: flex;
+            align-items: center;
+            padding: 0 0 0 20px;
         }
-        
-        /* Links: Gold by default */
-        .service-btn {
-            background: transparent;
-            color: #D4AF37; /* Gold */
+
+        .btn-check-avail {
+            background: var(--accent-gold);
+            color: #111111;
             border: none;
-            padding: 0;
+            padding: 14px 28px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 0;
+            transition: var(--transition);
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-check-avail i {
+            font-size: 1rem;
+        }
+
+        .btn-check-avail:hover {
+            background: #B89222;
+            color: #111;
+            transform: none;
+        }
+
+        .btn-luxury-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #F0D875 50%, #B89222 100%);
+            color: #1A1A1A;
+            font-weight: 700;
+            border: none;
+            box-shadow: 0 8px 28px rgba(212, 175, 55, 0.45);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-luxury-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 35px rgba(212, 175, 55, 0.65);
+            color: #000;
+        }
+
+        .luxury-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            margin: 20px 0;
+        }
+
+        /* --- ABOUT US SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img-box {
+            position: relative;
+        }
+
+        .about-img-main {
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 4px solid var(--bg-white);
+            height: 480px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .about-badge-card {
+            position: absolute;
+            bottom: -25px;
+            right: -20px;
+            background: var(--bg-white);
+            padding: 22px 28px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border-left: 5px solid var(--primary-red);
+            max-width: 250px;
+        }
+
+        .about-badge-card h4 {
+            font-size: 1.8rem;
+            color: var(--primary-red);
+            margin-bottom: 2px;
+        }
+
+        .about-badge-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .about-content h2 {
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0 35px 0;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
             font-weight: 600;
-            margin-top: 15px;
-        }
-        .service-btn:hover { color: #C5A028; }
-
-        /* --- RANDOM HOVER CLASSES (Applied via JS) --- */
-        .hover-red {
-            background: var(--gradient-gold) !important; /* The Red Gradient */
-        }
-        .hover-gold {
-            background: var(--gold-gradient-original) !important; /* The Gold Gradient */
+            color: var(--secondary-dark);
         }
 
-        /* When hovered (Red or Gold), force all children to be White */
-        .service-card-icon.hover-red *, 
-        .service-card-icon.hover-gold * {
-            color: #fff !important;
-            -webkit-text-fill-color: #fff !important; /* Overrides gradient text clip */
+        .highlight-item i {
+            color: var(--primary-red);
+            font-size: 1.2rem;
         }
 
-        /* --- CONTACT FORM --- */
-        .card { border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
-        .form-control {
-            padding: 12px;
-            border: 1px solid #eee;
-            background: #f8f9fa;
+        /* --- ROOMS SECTION --- */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
         }
-        .form-control:focus {
-            border-color: var(--primary-gold);
-            box-shadow: none;
-            background: #fff;
+
+        .room-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
         }
-        .contact-icon {
-            width: 60px; height: 60px;
+
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-gold);
+        }
+
+        .room-img-wrapper {
+            position: relative;
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .room-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .room-card:hover .room-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-red);
+            color: var(--bg-white);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .room-details {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .room-header h3 {
+            font-size: 1.35rem;
+        }
+
+        .room-price {
+            text-align: right;
+        }
+
+        .room-price .amount {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            font-family: var(--font-heading);
+        }
+
+        .room-price .unit {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .room-specs {
+            display: flex;
+            gap: 15px;
+            padding: 12px 0;
+            border-top: 1px dashed var(--border-color);
+            border-bottom: 1px dashed var(--border-color);
+            margin: 12px 0 18px 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .room-specs span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .room-specs i {
+            color: var(--accent-gold);
+        }
+
+        .room-description {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* --- FACILITIES SECTION (GLASSMORPHISM) --- */
+        .facilities-bg {
+            position: relative;
+            background: url('royal-hotel-restaurant.jpg') center/cover no-repeat;
+            overflow: hidden;
+        }
+
+        .facilities-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(15, 5, 5, 0.90) 0%, rgba(40, 8, 8, 0.80) 55%, rgba(10, 4, 4, 0.92) 100%);
+            z-index: 0;
+        }
+
+        .facilities-bg .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .facilities-bg .badge-budget {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: rgba(212, 175, 55, 0.55);
+            color: var(--accent-gold-light);
+        }
+
+        .facilities-bg .section-title { color: #FFFFFF; }
+        .facilities-bg .section-title span { color: var(--accent-gold-light); }
+        .facilities-bg .section-subtitle { color: rgba(255, 255, 255, 0.78); }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        /* Frosted glass panels */
+        .facility-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px 22px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            .facility-card {
+                background: rgba(30, 12, 12, 0.82);
+            }
+        }
+
+        .facility-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .facility-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--accent-gold-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem;
-            color: #fff;
-            background: var(--primary-gold) !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 18px auto;
+            transition: var(--transition);
+        }
+
+        .facility-card:hover .facility-icon {
+            background: var(--accent-gold);
+            color: #1A1A1A;
+            border-color: var(--accent-gold);
+        }
+
+        .facility-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        .facility-card p {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* --- RESTAURANT & DINING --- */
+        .dining-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .dining-img {
+            height: 100%;
+            min-height: 380px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.6s ease;
+        }
+
+        .dining-wrapper:hover .dining-img {
+            transform: scale(1.05);
+        }
+
+        .dining-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .dining-content h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-red);
+        }
+
+        .dining-content p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .food-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .food-item {
+            background: var(--bg-cream);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        .food-item h5 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+
+        .food-item p {
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 240px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(139, 0, 0, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            color: var(--bg-white);
+            font-size: 2rem;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* LIGHTBOX MODAL */
+        .lightbox-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 99990;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--accent-gold);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #FFFFFF;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover {
+            color: #111;
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            transform: rotate(90deg);
+        }
+
+        /* --- NEARBY ATTRACTIONS --- */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .attraction-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .attraction-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .attraction-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px 14px 20px;
+        }
+
+        .attraction-card:hover .attraction-card-header i {
+            background: var(--primary-red);
+            color: var(--accent-gold);
+        }
+
+        .attraction-card-header i {
+            font-size: 1.4rem;
+            color: var(--primary-red);
+            background: rgba(139, 0, 0, 0.08);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .attraction-card h4 {
+            font-size: 1.05rem;
+        }
+
+        .attraction-img-wrapper {
+            position: relative;
+            height: 150px;
+            overflow: hidden;
+        }
+
+        .attraction-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .attraction-card:hover .attraction-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .attraction-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 14px 20px 20px 20px;
+        }
+
+        .image-credit {
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 18px;
+            opacity: 0.7;
+        }
+
+        /* --- CUSTOMER REVIEWS --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-gold);
+        }
+
+        .review-card::before {
+            content: '\201C';
+            position: absolute;
+            top: 12px;
+            right: 22px;
+            font-family: Georgia, serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent-gold-light);
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .review-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reviewer-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-red);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .reviewer-info h5 {
+            font-size: 0.95rem;
+        }
+
+        .reviewer-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- CONTACT & MAP SECTION --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+        }
+
+        .contact-info-box {
+            background: var(--secondary-dark);
+            color: var(--bg-white);
+            padding: 40px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            border-top: 4px solid var(--accent-gold);
+        }
+
+        .contact-info-box h3 {
+            color: var(--bg-white);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            background: rgba(255, 255, 255, 0.1);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item h5 {
+            color: var(--accent-gold-light);
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .contact-item p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
+
+        .contact-form-box {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-form-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-red);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--secondary-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-cream);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            background: var(--bg-white);
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .map-container {
+            margin-top: 50px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            height: 350px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
         }
 
         /* --- FOOTER --- */
-        .custom-footer-color { color: #aaa; }
-        .custom-footer-color:hover { color: var(--primary-gold); }
-        .social-link {
-            width: 40px; height: 40px;
-            background: rgba(255,255,255,0.1);
-            display: flex; align-items: center; justify-content: center;
+        footer {
+            background: var(--secondary-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 70px 0 30px 0;
+            border-top: 4px solid var(--primary-red);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h3 {
+            color: var(--bg-white);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            max-width: 320px;
+        }
+
+        .footer-title {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+        }
+
+
+        /* --- FLOATING BUTTONS --- */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 58px;
+            height: 58px;
+            background: #25D366;
+            color: #FFFFFF;
             border-radius: 50%;
-            color: #fff;
-            transition: 0.3s;
-            text-decoration: none;
-        }
-        .social-link:hover { background: var(--primary-gold); }
-
-        /* --- ANIMATIONS --- */
-        @keyframes pulse {
-            0% { opacity: 0.5; }
-            50% { opacity: 1; }
-            100% { opacity: 0.5; }
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transition);
         }
 
-        /* Mobile Adjustments */
-        @media (max-width: 991px) {
-            .hero-title { font-size: 3rem; }
-            .features-grid { grid-template-columns: 1fr; }
-            .gallery-grid { height: auto; flex-direction: column; }
-            .gallery-item-large { height: 300px; }
-            .custom-navbar { background: #fff; }
-            .brand-text, .nav-link { color: var(--text-dark) !important; }
-            .navbar-toggler { border: none; }
+        .floating-whatsapp::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #25D366;
+            z-index: -1;
+            animation: whatsappPulse 2.4s ease-out infinite;
+        }
+
+        @keyframes whatsappPulse {
+            0%   { transform: scale(1); opacity: 0.55; }
+            100% { transform: scale(1.7); opacity: 0; }
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .floating-whatsapp::before { animation: none; }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 92px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            background: var(--primary-red);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-md);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* --- SCROLL ANIMATIONS (VANILLA JS OBSERVER) --- */
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 992px) {
+            .hero-headline { letter-spacing: -0.5px; }
+            .hero-bottom-row { grid-template-columns: 1fr; gap: 22px; }
+            .hero-side { align-items: flex-start; }
+            .about-grid, .dining-wrapper, .contact-grid { grid-template-columns: 1fr; }
+            .about-badge-card { right: 10px; bottom: -15px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .dining-img { height: 280px; }
+        }
+
+        @media (max-width: 768px) {
+            .hero { margin: 12px; border-radius: 22px; height: calc(100vh - 24px); }
+            .hero-main { padding: 0 24px 32px; }
+            .navbar { top: 12px; padding: 0 12px; }
+            .navbar.scrolled { top: 8px; }
+            .nav-wrapper { padding: 7px 7px 7px 20px; }
+            .mobile-toggle { display: block; }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px; right: -100%;
+                width: 280px;
+                height: calc(100vh - 70px);
+                background: var(--bg-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 30px 25px;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+                transition: right 0.4s ease;
+                border-radius: 0;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-cta { display: none; }
+            .hero-subtitle { font-size: 0.9rem; max-width: 100%; }
+            .hero-actions .btn { padding: 12px 24px; font-size: 0.9rem; }
+            .section-title { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-info-box, .contact-form-box { padding: 25px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- PRELOADER -->
     <div id="preloader">
-        <div class="preloader-content">
-            <div class="loading-text">ROYAL HOTEL</div>
-        </div>
+        <div class="spinner"></div>
+        <h4 class="preloader-title">ROYAL HOTEL BIYAGAMA</h4>
+        <p class="preloader-subtitle">Affordable & Comfortable Family Accommodation</p>
     </div>
 
-    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
-        <div class="container">
-            
-                
-                <span class="brand-text ms-2">ROYAL HOTEL</span>
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#OurLuxuryRooms">Rooms</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#semse">Semse Spa</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
-                <button class="btn gradient-btn-gold">Book Now</button>
+    <!-- TOP SCROLL PROGRESS BAR -->
+    <div id="scroll-progress"></div>
+
+    <!-- MAIN NAVIGATION (transparent over hero) -->
+    <nav class="navbar" id="main-nav">
+        <div class="container nav-wrapper">
+
+            <!-- LEFT: Brand -->
+            <a href="#home" class="brand-logo">
+                <h2>ROYAL HOTEL</h2>
+                <div class="brand-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                </div>
+            </a>
+
+            <!-- CENTER: Nav Links -->
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">Accommodation</a></li>
+                <li><a href="#facilities" class="nav-link">Facilities</a></li>
+                <li><a href="#dining" class="nav-link">Restaurant</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            </ul>
+
+            <!-- RIGHT: CTA -->
+            <div class="nav-cta">
+                <a href="#contact" class="btn-nav-reservation">Reservation</a>
+            </div>
+
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="bi bi-list"></i>
             </div>
         </div>
     </nav>
 
-    <section id="home" class="hero-section">
-        <div class="hero-overlay"></div>
-        <div class="container h-100">
-            <div class="row h-100 align-items-center justify-content-center text-center">
-                <div class="col-lg-10 hero-content">
-                    <div class="hero-badge mb-4 mx-auto" style="width: fit-content;">
-                        <span class="badge-text">★★★★★ Royal Experience</span>
-                    </div>
-                    <h1 class="hero-title mb-4">
-                        Welcome to <span class="highlight-text">ROYAL</span><br>
-                        <span class="gradient-text">Biyagama's Finest Hotel</span>
-                    </h1>
-                    <p class="hero-subtitle mb-5">
-                        Discover unparalleled luxury and exclusive Semse wellness experiences in the heart of paradise. Where every moment becomes an unforgettable memory.
-                    </p>
-                    <div class="hero-buttons d-flex flex-column flex-md-row justify-content-center gap-3">
-                        <button class="btn gradient-btn-gold px-5 py-3">
-                            <i class="bi bi-calendar-check me-2"></i>Book Your Escape
-                        </button>
-                        <button class="btn btn-glass px-5 py-3">
-                            <i class="bi bi-play-circle me-2"></i>Virtual Tour
-                        </button>
+    <!-- ============================================ -->
+    <!--         HERO SECTION (ALMARIS STYLE)         -->
+    <!-- ============================================ -->
+    <section id="home" class="hero">
+
+        <!-- Slow-zoom background layer -->
+        <div class="hero-bg"></div>
+
+        <!-- Bottom-anchored split content: headline left, copy + CTA right -->
+        <div class="hero-main">
+            <div class="hero-bottom-row">
+                <h1 class="hero-headline hero-reveal">Your<em>Dream Stay</em></h1>
+
+                <div class="hero-side">
+                    <p class="hero-subtitle hero-reveal">Clean rooms, warm hospitality &amp; great value in the heart of Biyagama.</p>
+
+                    <div class="hero-actions hero-reveal">
+                        <a href="#rooms" class="btn btn-luxury-gold">
+                            <i class="bi bi-door-open"></i> View Rooms &amp; Rates
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <section id="about" class="custom-padding bg-light position-relative">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-5 mb-lg-0">
-                    <span class="section-badge">Premium Reservations</span>
-                    <h2 class="section-title mb-4">
-                        Your Luxury Journey<br>
-                        <span class="text-gradient">Starts Here</span>
-                    </h2>
-                    <p class="lead text-muted mb-4">
-                        Experience our revolutionary booking system designed for discerning travelers. Access exclusive Semse wellness packages and personalized luxury services.
-                    </p>
-                    <div class="features-grid mb-5">
-                        <div class="feature-item">
-                            <div class="feature-icon bg-gold"><i class="bi bi-shield-check"></i></div>
-                            <div>
-                                <h6 class="mb-1 fw-bold">Instant Confirmation</h6>
-                                <small class="text-muted">Guaranteed booking</small>
-                            </div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon bg-emerald"><i class="bi bi-gift"></i></div>
-                            <div>
-                                <h6 class="mb-1 fw-bold">Exclusive Perks</h6>
-                                <small class="text-muted">VIP amenities included</small>
-                            </div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon bg-sapphire"><i class="bi bi-headset"></i></div>
-                            <div>
-                                <h6 class="mb-1 fw-bold">24/7 Concierge</h6>
-                                <small class="text-muted">Personal assistance</small>
-                            </div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon bg-ruby"><i class="bi bi-heart"></i></div>
-                            <div>
-                                <h6 class="mb-1 fw-bold">Semse Wellness</h6>
-                                <small class="text-muted">Signature spa access</small>
-                            </div>
-                        </div>
+        <!-- Pinned bottom reservation bar -->
+        <div class="hero-booking-bar">
+            <div class="booking-bar-inner">
+
+                <!-- Label -->
+                <div class="booking-label">
+                    <h4>Reservation</h4>
+                </div>
+
+                <!-- Date field -->
+                <div class="booking-field">
+                    <label>Choose Date</label>
+                    <input type="date" class="booking-date-display" id="checkin-date" title="Select check-in date">
+                </div>
+
+                <!-- Adults -->
+                <div class="booking-field">
+                    <label>Adults</label>
+                    <div class="booking-counter">
+                        <button class="counter-btn" onclick="changeCount('adults', -1)">−</button>
+                        <span class="counter-val" id="adults-val">1</span>
+                        <button class="counter-btn" onclick="changeCount('adults', 1)">+</button>
                     </div>
-                    <button class="btn service-btn fs-5" style="color: var(--primary-gold);">
-                        <span>Explore Wellness</span> <i class="bi bi-arrow-right"></i>
+                </div>
+
+                <!-- CTA -->
+                <div class="booking-cta">
+                    <button type="button" onclick="openWhatsAppBooking()" class="btn-check-avail">
+                        <i class="bi bi-whatsapp"></i> Check Availability
                     </button>
                 </div>
-                <div class="col-lg-6">
-                    <div class="gallery-grid">
-                        <div class="gallery-item-large">
-                            <img src="WhatsApp Image 2026-01-20 at 11.18.43 AM.jpeg" alt="Luxury Lobby">
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-box fade-in-element">
+                    <picture>
+                        <source srcset="royal-hotel-reception.webp" type="image/webp">
+                        <img src="royal-hotel-reception.jpg" alt="Royal Hotel Biyagama Welcoming Reception" class="about-img-main" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="about-badge-card">
+                        <h4>100% Genuine</h4>
+                        <p>Comfortable accommodation for families, workers & travelers</p>
+                    </div>
+                </div>
+
+                <div class="about-content fade-in-element">
+                    <span class="badge-budget">About Royal Hotel</span>
+                    <h2 class="section-title">Your Trustworthy & <span>Budget-Friendly</span> Choice</h2>
+                    <p>Conveniently located at Samurdhi Mawatha in Biyagama, Royal Hotel is dedicated to providing high-value accommodation without unnecessary expensive extras.</p>
+                    <p>Whether you are visiting for work in the Biyagama Export Processing Zone, traveling with family, or seeking a quiet place to stay near Kelaniya, we welcome you with genuine Sri Lankan hospitality, clean environment, and dependable service.</p>
+
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <i class="bi bi-check-circle-fill"></i> Clean & Hygienic Rooms
                         </div>
-                        <div class="gallery-items-small">
-                            <div class="gallery-item-small">
-                                <img src="IMG_4155.jpg" alt="Semse Spa">
+                        <div class="highlight-item">
+                            <i class="bi bi-check-circle-fill"></i> 24/7 Hot Water Bathrooms
+                        </div>
+                        <div class="highlight-item">
+                            <i class="bi bi-check-circle-fill"></i> Friendly 24-Hour Desk
+                        </div>
+                        <div class="highlight-item">
+                            <i class="bi bi-check-circle-fill"></i> Authentic Sri Lankan Meals
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="bi bi-envelope"></i> Get Room Availability
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROOMS & RATES SECTION -->
+    <section id="rooms" class="section-padding section-alt-bg">
+        <div class="container">
+            <div class="text-center fade-in-element">
+                <span class="badge-budget">Honest Pricing</span>
+                <h2 class="section-title">Clean & Comfortable <span>Rooms</span></h2>
+                <p class="section-subtitle">All our rooms are carefully maintained with clean linens, air conditioning, and en-suite bathrooms for a restful stay.</p>
+            </div>
+
+            <div class="rooms-grid">
+                <!-- Standard Room -->
+                <div class="room-card fade-in-element">
+                    <div class="room-img-wrapper">
+                        <picture>
+                            <source srcset="royal-hotel-standard-room.webp" type="image/webp">
+                            <img src="royal-hotel-standard-room.jpg" alt="Standard Room Royal Hotel Biyagama" loading="lazy" decoding="async">
+                        </picture>
+                        <span class="room-badge">Best Budget Choice</span>
+                    </div>
+                    <div class="room-details">
+                        <div class="room-header">
+                            <div>
+                                <h3>Standard AC Room</h3>
+                                <p class="room-meta">Ideal for solo travelers & workers</p>
                             </div>
-                            <div class="gallery-item-small">
-                                <img src="IMG_4222.jpg" alt="Premium Suite">
+                            <div class="room-price">
+                                <span class="amount">Rs. 4,500</span>
+                                <span class="unit">/ night</span>
                             </div>
+                        </div>
+
+                        <div class="room-specs">
+                            <span><i class="bi bi-person-fill"></i> 2 Guests</span>
+                            <span><i class="bi bi-snow"></i> Air Conditioned</span>
+                            <span><i class="bi bi-wifi"></i> Free Wi-Fi</span>
+                        </div>
+
+                        <p class="room-description">Comfortable standard room equipped with a cozy double bed, air conditioning, wall TV, and private bathroom with hot shower facilities.</p>
+
+                        <button type="button" onclick="openWhatsAppBooking('Standard AC Room (Rs. 4,500)')" class="btn btn-outline-gold btn-block">
+                            <i class="bi bi-whatsapp icon-whatsapp"></i> Reserve via WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deluxe Double Room -->
+                <div class="room-card fade-in-element">
+                    <div class="room-img-wrapper">
+                        <picture>
+                            <source srcset="royal-hotel-deluxe-room.webp" type="image/webp">
+                            <img src="royal-hotel-deluxe-room.jpg" alt="Deluxe Double Room Royal Hotel Biyagama" loading="lazy" decoding="async">
+                        </picture>
+                        <span class="room-badge room-badge-gold">Popular</span>
+                    </div>
+                    <div class="room-details">
+                        <div class="room-header">
+                            <div>
+                                <h3>Deluxe Double Room</h3>
+                                <p class="room-meta">Perfect for couples & business guests</p>
+                            </div>
+                            <div class="room-price">
+                                <span class="amount">Rs. 6,000</span>
+                                <span class="unit">/ night</span>
+                            </div>
+                        </div>
+
+                        <div class="room-specs">
+                            <span><i class="bi bi-person-fill"></i> 2 Guests</span>
+                            <span><i class="bi bi-snow"></i> Air Conditioned</span>
+                            <span><i class="bi bi-tv"></i> Cable TV</span>
+                        </div>
+
+                        <p class="room-description">Spacious double room featuring a king-size comfortable bed, desk area, satellite TV, quiet air conditioning, and fresh toiletries.</p>
+
+                        <button type="button" onclick="openWhatsAppBooking('Deluxe Double Room (Rs. 6,000)')" class="btn btn-primary btn-block">
+                            <i class="bi bi-whatsapp"></i> Reserve via WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Family Suite Room -->
+                <div class="room-card fade-in-element">
+                    <div class="room-img-wrapper">
+                        <picture>
+                            <source srcset="royal-hotel-family-room.webp" type="image/webp">
+                            <img src="royal-hotel-family-room.jpg" alt="Family Room Royal Hotel Biyagama" loading="lazy" decoding="async">
+                        </picture>
+                        <span class="room-badge">Family Friendly</span>
+                    </div>
+                    <div class="room-details">
+                        <div class="room-header">
+                            <div>
+                                <h3>Spacious Family Room</h3>
+                                <p class="room-meta">Designed for families & groups</p>
+                            </div>
+                            <div class="room-price">
+                                <span class="amount">Rs. 8,500</span>
+                                <span class="unit">/ night</span>
+                            </div>
+                        </div>
+
+                        <div class="room-specs">
+                            <span><i class="bi bi-people-fill"></i> 4 Guests</span>
+                            <span><i class="bi bi-door-closed"></i> 2 Double Beds</span>
+                            <span><i class="bi bi-snow"></i> Air Conditioned</span>
+                        </div>
+
+                        <p class="room-description">Large, family-oriented room with two full-sized double beds, ample luggage storage space, clean bathroom, and warm family seating area.</p>
+
+                        <button type="button" onclick="openWhatsAppBooking('Spacious Family Room (Rs. 8,500)')" class="btn btn-outline-gold btn-block">
+                            <i class="bi bi-whatsapp icon-whatsapp"></i> Reserve via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACILITIES SECTION -->
+    <section id="facilities" class="section-padding facilities-bg">
+        <div class="container">
+            <div class="text-center fade-in-element">
+                <span class="badge-budget">Hotel Amenities</span>
+                <h2 class="section-title">Everything You Need For A <span>Pleased Stay</span></h2>
+                <p class="section-subtitle">Practical facilities focused on comfort, cleanliness, convenience, and safety.</p>
+            </div>
+
+            <div class="facilities-grid">
+                <div class="facility-card fade-in-element">
+                    <div class="facility-icon"><i class="bi bi-wifi"></i></div>
+                    <h4>Free High-Speed Wi-Fi</h4>
+                    <p>Stay connected with fast Internet access across all guest rooms and public areas.</p>
+                </div>
+
+                <div class="facility-card fade-in-element">
+                    <div class="facility-icon"><i class="bi bi-p-circle"></i></div>
+                    <h4>Secure Parking Space</h4>
+                    <p>Free, spacious, and safe parking area for guest cars, vans, and motorbikes.</p>
+                </div>
+
+                <div class="facility-card fade-in-element">
+                    <div class="facility-icon"><i class="bi bi-thermometer-sun"></i></div>
+                    <h4>24/7 Hot Water</h4>
+                    <p>Clean private bathrooms with dependable hot water showers available at all times.</p>
+                </div>
+
+                <div class="facility-card fade-in-element">
+                    <div class="facility-icon"><i class="bi bi-snow"></i></div>
+                    <h4>Air-Conditioned Rooms</h4>
+                    <p>Cool and quiet AC units ensuring good sleep during warm tropical days.</p>
+                </div>
+
+                <div class="facility-card fade-in-element">
+                    <div class="facility-icon"><i class="bi bi-cup-hot"></i></div>
+                    <h4>On-Site Restaurant</h4>
+                    <p>Delicious Sri Lankan Rice & Curry, Kottu, snacks, tea, and cold drinks.</p>
+                </div>
+
+                <div class="facility-card fade-in-element">
+                    <div class="facility-icon"><i class="bi bi-people"></i></div>
+                    <h4>Event & Function Space</h4>
+                    <p>Clean hall space available for small family functions, birthdays, and gatherings.</p>
+                </div>
+
+                <div class="facility-card fade-in-element">
+                    <div class="facility-icon"><i class="bi bi-sparkles"></i></div>
+                    <h4>Daily Housekeeping</h4>
+                    <p>Clean linens, fresh towels, and daily room maintenance for maximum hygiene.</p>
+                </div>
+
+                <div class="facility-card fade-in-element">
+                    <div class="facility-icon"><i class="bi bi-headset"></i></div>
+                    <h4>24-Hour Reception</h4>
+                    <p>Helpful staff available around the clock to answer questions and assist guests.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESTAURANT & LOCAL DINING SECTION -->
+    <section id="dining" class="section-padding">
+        <div class="container">
+            <div class="dining-wrapper fade-in-element">
+                <picture>
+                    <source srcset="royal-hotel-restaurant.webp" type="image/webp">
+                    <img src="royal-hotel-restaurant.jpg" alt="Royal Hotel Biyagama Restaurant Dining Area" class="dining-img" loading="lazy" decoding="async">
+                </picture>
+                <div class="dining-content">
+                    <span class="badge-budget badge-inline">A Variety Of Food</span>
+                    <h3>A Full Menu Of Local & Familiar Favorites</h3>
+                    <p>Our on-site restaurant serves a wide variety of dishes — from authentic Sri Lankan rice & curry to Chinese-style fried rice, short eats, and refreshing beverages — prepared fresh daily. No fancy prices, just great taste for every guest.</p>
+
+                    <div class="food-items">
+                        <div class="food-item">
+                            <h5>Sri Lankan Rice & Curry</h5>
+                            <p>Chicken, Fish, or Vegetable curries with authentic spices.</p>
+                        </div>
+                        <div class="food-item">
+                            <h5>Hot Sizzling Kottu</h5>
+                            <p>Freshly chopped kottu roti served warm with gravy.</p>
+                        </div>
+                        <div class="food-item">
+                            <h5>Fried Rice & Noodles</h5>
+                            <p>Chinese-style fried rice, noodles & devilled dishes.</p>
+                        </div>
+                        <div class="food-item">
+                            <h5>Short Eats & Snacks</h5>
+                            <p>Rolls, cutlets, sandwiches, and savory bites.</p>
+                        </div>
+                        <div class="food-item">
+                            <h5>Fresh Juices & Milkshakes</h5>
+                            <p>Seasonal fruit juices and refreshing milkshakes.</p>
+                        </div>
+                        <div class="food-item">
+                            <h5>Tea, Coffee & Refreshments</h5>
+                            <p>Fresh Ceylon tea, beverages, and quick evening bites.</p>
+                        </div>
+                    </div>
+
+                    <a href="tel:+94112487828" class="btn btn-primary self-start">
+                        <i class="bi bi-telephone-fill"></i> Order or Reserve Dining Table
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="section-padding section-alt-bg">
+        <div class="container">
+            <div class="text-center fade-in-element">
+                <span class="badge-budget">Our Gallery</span>
+                <h2 class="section-title">Take A Look <span>Around</span></h2>
+                <p class="section-subtitle">Real photos of our hotel rooms, reception area, dining hall, and facilities.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in-element" onclick="openLightbox('royal-hotel-exterior.jpg')">
+                    <picture>
+                        <source srcset="royal-hotel-exterior.webp" type="image/webp">
+                        <img src="royal-hotel-exterior.jpg" alt="Royal Hotel Exterior View" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+                </div>
+
+                <div class="gallery-item fade-in-element" onclick="openLightbox('royal-hotel-reception.jpg')">
+                    <picture>
+                        <source srcset="royal-hotel-reception.webp" type="image/webp">
+                        <img src="royal-hotel-reception.jpg" alt="Royal Hotel Welcome Area" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+                </div>
+
+                <div class="gallery-item fade-in-element" onclick="openLightbox('royal-hotel-standard-room.jpg')">
+                    <picture>
+                        <source srcset="royal-hotel-standard-room.webp" type="image/webp">
+                        <img src="royal-hotel-standard-room.jpg" alt="Royal Hotel Room View" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+                </div>
+
+                <div class="gallery-item fade-in-element" onclick="openLightbox('royal-hotel-family-room.jpg')">
+                    <picture>
+                        <source srcset="royal-hotel-family-room.webp" type="image/webp">
+                        <img src="royal-hotel-family-room.jpg" alt="Royal Hotel Comfort Accommodation" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+                </div>
+
+                <div class="gallery-item fade-in-element" onclick="openLightbox('royal-hotel-restaurant.jpg')">
+                    <picture>
+                        <source srcset="royal-hotel-restaurant.webp" type="image/webp">
+                        <img src="royal-hotel-restaurant.jpg" alt="Royal Hotel Function Area" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+                </div>
+
+                <div class="gallery-item fade-in-element" onclick="openLightbox('royal-hotel-deluxe-room.jpg')">
+                    <picture>
+                        <source srcset="royal-hotel-deluxe-room.webp" type="image/webp">
+                        <img src="royal-hotel-deluxe-room.jpg" alt="Royal Hotel Clean Bedroom" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL CONTAINER -->
+    <div class="lightbox-modal" id="lightbox-modal">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img src="" alt="Zoomed View" class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- NEARBY ATTRACTIONS -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in-element">
+                <span class="badge-budget">Explore The Area</span>
+                <h2 class="section-title">Convenient <span>Location</span></h2>
+                <p class="section-subtitle">Located close to major industrial hubs, religious landmarks, and transportation links.</p>
+            </div>
+
+            <div class="attractions-grid">
+                <div class="attraction-card fade-in-element">
+                    <div class="attraction-card-header">
+                        <i class="bi bi-building"></i>
+                        <h4>Biyagama BOI Zone</h4>
+                    </div>
+                    <div class="attraction-img-wrapper">
+                        <picture>
+                            <source srcset="attraction-boi-zone.webp" type="image/webp">
+                            <img src="attraction-boi-zone.jpg" alt="Industrial park representative of the Biyagama BOI export processing zone" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <p>5-10 mins away. Convenient for business guests & workers.</p>
+                </div>
+
+                <div class="attraction-card fade-in-element">
+                    <div class="attraction-card-header">
+                        <i class="bi bi-bank"></i>
+                        <h4>Kelaniya Raja Maha Vihara</h4>
+                    </div>
+                    <div class="attraction-img-wrapper">
+                        <picture>
+                            <source srcset="attraction-kelaniya-temple.webp" type="image/webp">
+                            <img src="attraction-kelaniya-temple.jpg" alt="Kelaniya Raja Maha Vihara Buddhist temple" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <p>Historical Buddhist temple site located nearby.</p>
+                </div>
+
+                <div class="attraction-card fade-in-element">
+                    <div class="attraction-card-header">
+                        <i class="bi bi-water"></i>
+                        <h4>Water World Lanka</h4>
+                    </div>
+                    <div class="attraction-img-wrapper">
+                        <picture>
+                            <source srcset="attraction-waterpark.webp" type="image/webp">
+                            <img src="attraction-waterpark.jpg" alt="Underwater aquarium tunnel, representative of Water World Lanka" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <p>Popular family aquarium and park attraction.</p>
+                </div>
+
+                <div class="attraction-card fade-in-element">
+                    <div class="attraction-card-header">
+                        <i class="bi bi-signpost-turn-right"></i>
+                        <h4>Outer Circular Expressway</h4>
+                    </div>
+                    <div class="attraction-img-wrapper">
+                        <picture>
+                            <source srcset="attraction-expressway.webp" type="image/webp">
+                            <img src="attraction-expressway.jpg" alt="Colombo - Katunayake Expressway signage, Sri Lanka" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <p>Easy access connecting to Southern & Kandy Highways.</p>
+                </div>
+            </div>
+
+            <p class="image-credit">Attraction photos are representative images sourced online for illustration purposes.</p>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <section class="section-padding section-alt-bg">
+        <div class="container">
+            <div class="text-center fade-in-element">
+                <span class="badge-budget">Guest Feedback</span>
+                <h2 class="section-title">What Our Guests <span>Say</span></h2>
+                <p class="section-subtitle">Real experiences from travelers, families, and workers who stayed with us.</p>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card fade-in-element">
+                    <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="review-text">"Very affordable prices and super clean AC room! The hotel staff was very polite and guided us nicely. Perfect place if you want a clean room at a reasonable cost."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">N</div>
+                        <div class="reviewer-info">
+                            <h5>Nalin Perera</h5>
+                            <span>Family Traveler</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in-element">
+                    <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                    </div>
+                    <p class="review-text">"Great location near Biyagama Zone. I stayed for 3 nights on official work. The Wi-Fi speed was good and the hot water shower worked 24/7. Worth the money."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">K</div>
+                        <div class="reviewer-info">
+                            <h5>Kamal Silva</h5>
+                            <span>Business Visitor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in-element">
+                    <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="review-text">"The rice and curry was delicious and home-style! Very warm Sri Lankan hospitality. Highly recommend for families looking for quiet and safe budget accommodation."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">D</div>
+                        <div class="reviewer-info">
+                            <h5>Dilini Fernando</h5>
+                            <span>Local Guest</span>
                         </div>
                     </div>
                 </div>
@@ -455,293 +2242,365 @@
         </div>
     </section>
 
-    <section id="OurLuxuryRooms" class="custom-padding">
+    <!-- CONTACT & BOOKING SECTION -->
+    <section id="contact" class="section-padding">
         <div class="container">
-            <div class="text-center mb-5">
-                <span class="section-badge">Our Luxury Rooms</span>
-                <h2 class="section-title mb-3">Book Your Luxury Stay</h2>
-                <p class="lead text-muted">Choose from our collection of meticulously designed suites, each offering exclusive access to Semse wellness experiences.</p>
+            <div class="text-center fade-in-element">
+                <span class="badge-budget">Get In Touch</span>
+                <h2 class="section-title">Contact & Room <span>Reservations</span></h2>
+                <p class="section-subtitle">Call us directly or send a message for instant room rate details and bookings.</p>
             </div>
 
-            <div class="card mb-5 room-card">
-                <div class="row g-0">
-                    <div class="col-lg-4">
-                        <img src="IMG_4155.jpg" alt="Super Deluxe Room" class="img-fluid h-100 object-cover">
-                    </div>
-                    <div class="col-lg-8">
-                        <div class="card-body p-4 p-lg-5">
-                            <div class="d-flex justify-content-between align-items-start mb-3">
-                                <div>
-                                    <h3 class="card-title mb-2">Luxury Room</h3>
-                                    <div class="stars mb-3 text-warning">
-                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                                        <span class="text-muted ms-2">(4.9)</span>
-                                    </div>
-                                </div>
-                                <div class="text-end">
-                                    <h3 class="custom-price-color mb-0">Rs. 7,500</h3>
-                                    <small class="text-muted">per night</small>
-                                </div>
-                            </div>
-                            <div class="row mb-4">
-                                <div class="col-6 col-md-3 mb-2"><i class="bi bi-house me-2"></i> <small>King Bed</small></div>
-                                <div class="col-6 col-md-3 mb-2"><i class="bi bi-droplet me-2"></i> <small>Marble Bath</small></div>
-                                <div class="col-6 col-md-3 mb-2"><i class="bi bi-arrows-fullscreen me-2"></i> <small>45 sqm</small></div>
-                                <div class="col-6 col-md-3 mb-2"><i class="bi bi-water me-2"></i> <small>Semse Access</small></div>
-                            </div>
-                            <p class="text-muted mb-4">Indulge in our Super Deluxe Room featuring premium amenities and complimentary access to Semse wellness facilities including our signature spa treatments.</p>
-                            <button class="btn gradient-btn-gold">Book This Room</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="contact-grid">
+                <!-- CONTACT INFORMATION BOX -->
+                <div class="contact-info-box fade-in-element">
+                    <h3>Royal Hotel Biyagama</h3>
 
-            <div class="card room-card">
-                <div class="row g-0">
-                    <div class="col-lg-4">
-                        <img src="IMG_4155.jpg" alt="Signature Suite" class="img-fluid h-100 object-cover">
-                    </div>
-                    <div class="col-lg-8">
-                        <div class="card-body p-4 p-lg-5">
-                            <div class="d-flex justify-content-between align-items-start mb-3">
-                                <div>
-                                    <h3 class="card-title mb-2">Semi-Luxury Room</h3>
-                                    <div class="stars mb-3 text-warning">
-                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                                        <span class="text-muted ms-2">(5.0)</span>
-                                    </div>
-                                </div>
-                                <div class="text-end">
-                                    <h3 class="custom-price-color mb-0">Rs. 10,000</h3>
-                                    <small class="text-muted">per night</small>
-                                </div>
-                            </div>
-                            <div class="row mb-4">
-                                <div class="col-6 col-md-3 mb-2"><i class="bi bi-house me-2"></i> <small>Master Suite</small></div>
-                                <div class="col-6 col-md-3 mb-2"><i class="bi bi-droplet me-2"></i> <small>Spa Bath</small></div>
-                                <div class="col-6 col-md-3 mb-2"><i class="bi bi-arrows-fullscreen me-2"></i> <small>85 sqm</small></div>
-                                <div class="col-6 col-md-3 mb-2"><i class="bi bi-water me-2"></i> <small>Private Semse</small></div>
-                            </div>
-                            <p class="text-muted mb-4">Our flagship Signature Suite offers the ultimate luxury experience with a private Semse wellness sanctuary, panoramic views, and personalized concierge service.</p>
-                            <button class="btn gradient-btn-gold">Book This Room</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="semse" class="bg-light custom-padding">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="section-badge">Premium Services</span>
-                <h2 class="section-title mb-3">Exclusive Hotel Experiences</h2>
-                <p class="lead text-muted">Immerse yourself in world-class amenities and our signature Semse wellness journey.</p>
-            </div>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <div class="service-card-icon">
-                        <div class="service-icon-large"><i class="bi bi-water"></i></div>
-                        <h5 class="service-title">Semse Wellness Sanctuary</h5>
-                        <p class="service-description text-muted">Transform your mind, body, and soul with our signature wellness treatments.</p>
-                        <button class="btn service-btn">Explore Wellness <i class="bi bi-arrow-right"></i></button>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="service-card-icon">
-                        <div class="service-icon-large"><i class="bi bi-cup-hot"></i></div>
-                        <h5 class="service-title">Michelin Star Dining</h5>
-                        <p class="service-description text-muted">Savor exquisite culinary masterpieces crafted by world-renowned chefs.</p>
-                        <button class="btn service-btn">View Menu <i class="bi bi-arrow-right"></i></button>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="service-card-icon">
-                        <div class="service-icon-large"><i class="bi bi-car-front"></i></div>
-                        <h5 class="service-title">Elite Transportation</h5>
-                        <p class="service-description text-muted">Travel in ultimate luxury with our premium fleet and professional chauffeur services.</p>
-                        <button class="btn service-btn">Book Transfer <i class="bi bi-arrow-right"></i></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="gallery" class="custom-padding">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="section-badge">Our Gallery</span>
-                <h2 class="section-title mb-3">Visual Journey</h2>
-                <p class="lead text-muted">Take a visual journey through Luxuryh's luxurious spaces.</p>
-            </div>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="gallery-item h-100">
-                        <img src="https://images.unsplash.com/photo-1509600110300-21b9d5fedeb7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pool" class="img-fluid rounded-3 h-100 object-cover">
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="gallery-item h-100">
-                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80" alt="Resort View" class="img-fluid rounded-3 h-100 object-cover">
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="gallery-item h-100">
-                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Restaurant" class="img-fluid rounded-3 h-100 object-cover">
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="gallery-item h-100">
-                        <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=600&q=80" alt="Beach" class="img-fluid rounded-3 h-100 object-cover">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="bg-dark text-white custom-padding">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-5 mb-lg-0">
-                    <span class="section-badge">Book & Inquire</span>
-                    <h2 class="section-title mb-4">Call Us At Our Toll-<br>Free Number.</h2>
-                    <p class="lead text-light mb-4 opacity-75">Our dedicated concierge team is available 24/7 to assist with reservations, Semse spa bookings, and any special requests.</p>
-                    <div class="d-flex align-items-center mb-4">
-                        <div class="contact-icon me-4"><i class="bi bi-telephone"></i></div>
+                    <div class="contact-item">
+                        <i class="bi bi-geo-alt-fill"></i>
                         <div>
-                            <p class="mb-1 text-white-50">Call us anytime</p>
-                            <h4 class="mb-0 text-white">+94 77 345 6789</h4>
+                            <h5>Hotel Address</h5>
+                            <p>540/A/2 Samurdhi Mawatha,<br>Biyagama 11670, Sri Lanka</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <div>
+                            <h5>Phone Inquiries</h5>
+                            <p><strong>011 248 7828</strong><br>076 550 5075 | 077 345 6789</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-whatsapp"></i>
+                        <div>
+                            <h5>WhatsApp Direct</h5>
+                            <p>+94 76 550 5075</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        <div>
+                            <h5>Email Us</h5>
+                            <p><a href="mailto:royalhotelbiyagama@gmail.com">royalhotelbiyagama@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-clock-fill"></i>
+                        <div>
+                            <h5>Operating Hours</h5>
+                            <p>Front Desk & Check-in: 24/7 Available</p>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-6">
-                    <div class="card">
-                        <div class="card-body p-4">
-                            <h4 class="card-title mb-4 text-dark">Reserve Your Stay</h4>
-                            <form id="reservationForm">
-                                <div class="row mb-3">
-                                    <div class="col-md-6">
-                                        <label class="form-label">Check-in</label>
-                                        <input type="date" class="form-control" required>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label">Check-out</label>
-                                        <input type="date" class="form-control" required>
-                                    </div>
-                                </div>
-                                <div class="row mb-3">
-                                    <div class="col-md-6">
-                                        <label class="form-label">Guests</label>
-                                        <input type="number" class="form-control" value="2" min="1">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label">Rooms</label>
-                                        <input type="number" class="form-control" value="1" min="1">
-                                    </div>
-                                </div>
-                                <button type="submit" class="btn gradient-btn-gold w-100 py-2">Check Availability</button>
-                            </form>
+
+                <!-- RESERVATION INQUIRY FORM -->
+                <div class="contact-form-box fade-in-element">
+                    <h3>Quick Reservation Inquiry</h3>
+                    <form id="booking-form">
+                        <input type="hidden" name="_subject" value="New Room Inquiry - Royal Hotel Biyagama">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <div class="form-group">
+                            <label>Your Full Name</label>
+                            <input type="text" name="name" class="form-control" placeholder="e.g. Kasun Jayasinghe" required>
                         </div>
-                    </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" name="phone" class="form-control" placeholder="077 123 4567" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Selected Room</label>
+                                <select name="room" class="form-control" required>
+                                    <option value="Standard AC Room (Rs. 4,500)">Standard AC Room (Rs. 4,500)</option>
+                                    <option value="Deluxe Double Room (Rs. 6,000)">Deluxe Double Room (Rs. 6,000)</option>
+                                    <option value="Spacious Family Room (Rs. 8,500)">Spacious Family Room (Rs. 8,500)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Check-in Date</label>
+                                <input type="date" name="checkin_date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Check-out Date</label>
+                                <input type="date" name="checkout_date" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Special Requests or Questions</label>
+                            <textarea name="message" class="form-control" rows="3" placeholder="Number of guests, late arrival, dining preferences..."></textarea>
+                        </div>
+
+                        <button type="submit" id="booking-submit-btn" class="btn btn-primary btn-block">
+                            <i class="bi bi-send-fill"></i> Submit Room Inquiry
+                        </button>
+
+                        <p id="booking-form-status" class="form-status"></p>
+                    </form>
                 </div>
+            </div>
+
+            <!-- EMBEDDED GOOGLE MAP -->
+            <div class="map-container fade-in-element">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15842.148560070557!2d79.9806497!3d6.9458421!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae257321e905a5d%3A0x6b77ff0a5b8edc8d!2sSamurdhi%20Mawatha%2C%20Biyagama!5e0!3m2!1sen!2slk!4v1700000000000!5m2!1sen!2slk" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Royal Hotel Biyagama Location Map"></iframe>
             </div>
         </div>
     </section>
 
-    <footer class="bg-dark text-white custom-padding-footer border-top border-secondary">
+    <!-- FOOTER -->
+    <footer>
         <div class="container">
-            <div class="row g-4 mb-5">
-                <div class="col-lg-3">
-                    <div class="d-flex align-items-center mb-4">
-                         
-                        <span class="brand-text">Royal Hotel Biyagama</span>
-                    </div>
-                    <p class="custom-footer-color mb-4">Experience unparalleled luxury and wellness at Royal, where every detail is crafted to perfection.</p>
-                    <div class="d-flex gap-3">
-                        <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
-                    </div>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Royal Hotel Biyagama</h3>
+                    <p>Your clean, comfortable, and affordable home away from home in Biyagama. Providing reliable Sri Lankan hospitality at honest rates.</p>
                 </div>
-                <div class="col-lg-3">
-                    <h5 class="mb-4">Explore</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="#" class="custom-footer-color text-decoration-none">About Us</a></li>
-                        <li class="mb-2"><a href="#" class="custom-footer-color text-decoration-none">Our Rooms</a></li>
-                        <li class="mb-2"><a href="#" class="custom-footer-color text-decoration-none">Semse Wellness</a></li>
-                        <li class="mb-2"><a href="#" class="custom-footer-color text-decoration-none">Dining</a></li>
+
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#rooms">Rooms & Rates</a></li>
+                        <li><a href="#facilities">Facilities</a></li>
+                        <li><a href="#dining">Restaurant</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-3">
-                    <h5 class="mb-4">Contact Info</h5>
-                    <div class="contact-info">
-                        <div class="d-flex align-items-center mb-3">
-                            <i class="bi bi-geo-alt me-3 text-warning"></i>
-                            <span class="custom-footer-color">540/A/2 Samurdhi Mawatha, Biyagama</span>
-                        </div>
-                        <div class="d-flex align-items-center mb-3">
-                            <i class="bi bi-telephone me-3 text-warning"></i>
-                            <span class="custom-footer-color">011 248 7828 | 076 550 5075</span>
-                        </div>
-                        <div class="d-flex align-items-center">
-                            <i class="bi bi-envelope me-3 text-warning"></i>
-                            <span class="custom-footer-color">info@royalhotel.com</span>
-                        </div>
-                    </div>
+
+                <div>
+                    <h4 class="footer-title">Our Rooms</h4>
+                    <ul class="footer-links">
+                        <li><a href="#rooms">Standard AC Room</a></li>
+                        <li><a href="#rooms">Deluxe Double Room</a></li>
+                        <li><a href="#rooms">Family Suite Room</a></li>
+                        <li><a href="#facilities">Event & Party Hall</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Contact Us</h4>
+                    <p class="footer-contact-line"><i class="bi bi-geo-alt"></i> 540/A/2 Samurdhi Mawatha, Biyagama</p>
+                    <p class="footer-contact-line"><i class="bi bi-telephone"></i> 011 248 7828 / 076 550 5075</p>
+                    <p class="footer-contact-line"><i class="bi bi-envelope"></i> royalhotelbiyagama@gmail.com</p>
                 </div>
             </div>
-            <div class="border-top border-secondary pt-4 text-center">
-                <p class="custom-footer-color mb-0">&copy; 2026 Royal Hotel Biyagama. All rights reserved.</p>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Royal Hotel Biyagama. All Rights Reserved. Clean & Affordable Accommodation.</p>
             </div>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
+    <!-- FLOATING ACTIONS -->
+    <a href="javascript:void(0)" onclick="openWhatsAppBooking()" class="floating-whatsapp" title="Chat on WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
     <script>
-        // Preloader
-        window.addEventListener("load", function() {
-            const preloader = document.getElementById("preloader");
-            preloader.style.opacity = "0";
-            setTimeout(() => {
-                preloader.style.display = "none";
-            }, 500);
+        // --- 1. PRELOADER HIDE ---
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            preloader.style.visibility = 'hidden';
         });
 
-        // Navbar Scroll Effect
-        window.addEventListener("scroll", function() {
-            const navbar = document.querySelector(".custom-navbar");
-            if (window.scrollY > 50) {
-                navbar.classList.add("scrolled");
+        // --- 2. SCROLL PROGRESS BAR, NAVBAR & TOP BAR ---
+        let lastScroll = 0;
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+            const navbar  = document.getElementById('main-nav');
+            const backToTop = document.getElementById('backToTop');
+
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+                backToTop.classList.add('active');
             } else {
-                navbar.classList.remove("scrolled");
+                navbar.classList.remove('scrolled');
+                backToTop.classList.remove('active');
+            }
+
+            lastScroll = window.scrollY;
+
+            // Highlight Active Nav Item
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // --- 3. MOBILE MENU TOGGLE ---
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('bi-list');
+                icon.classList.add('bi-x-lg');
+            } else {
+                icon.classList.remove('bi-x-lg');
+                icon.classList.add('bi-list');
             }
         });
 
-        // Reservation Form Handling
-        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+        // Close mobile menu when clicking link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('bi-x-lg');
+                    icon.classList.add('bi-list');
+                }
+            });
+        });
+
+        // --- 4. BOOKING BAR COUNTER & DYNAMIC WHATSAPP BOOKING ---
+        const counts = { adults: 1 };
+
+        function changeCount(type, delta) {
+            counts[type] = Math.max(1, (counts[type] || 1) + delta);
+            const el = document.getElementById(type + '-val');
+            if (el) el.textContent = counts[type];
+        }
+
+        function openWhatsAppBooking(roomName = '') {
+            const dateInput = document.getElementById('checkin-date');
+            const selectedDate = dateInput ? dateInput.value : '';
+            const adultsVal = document.getElementById('adults-val') ? document.getElementById('adults-val').textContent : '1';
+            
+            let message = "Hello Royal Hotel Biyagama!";
+            if (roomName) {
+                message += ` I would like to book the ${roomName}.`;
+            } else {
+                message += ` I would like to check room availability.`;
+            }
+            
+            if (selectedDate) {
+                message += ` Date: ${selectedDate}.`;
+            }
+            if (adultsVal) {
+                message += ` Guests: ${adultsVal} person(s).`;
+            }
+
+            const whatsappUrl = `https://wa.me/94765505075?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Set today's date as default in booking bar
+        (function() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const el = document.getElementById('checkin-date');
+            if (el) el.value = yyyy + '-' + mm + '-' + dd;
+        })();
+
+        // --- 5. SCROLL ANIMATIONS (INTERSECTION OBSERVER) ---
+        const observerOptions = { threshold: 0.12 };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-element').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- 6. LIGHTBOX MODAL ---
+        function openLightbox(imgSrc) {
+            const modal = document.getElementById('lightbox-modal');
+            const modalImg = document.getElementById('lightbox-img');
+            modalImg.src = imgSrc;
+            modal.classList.add('active');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('active');
+        }
+
+        document.getElementById('lightbox-modal').addEventListener('click', function(e) {
+            if (e.target !== document.getElementById('lightbox-img')) {
+                closeLightbox();
+            }
+        });
+
+        // --- 7. SCROLL TO TOP ---
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 8. FORM SUBMISSION ---
+        const bookingForm = document.getElementById('booking-form');
+        const bookingSubmitBtn = document.getElementById('booking-submit-btn');
+        const bookingStatus = document.getElementById('booking-form-status');
+
+        bookingForm.addEventListener('submit', async function (e) {
             e.preventDefault();
-            const checkin = document.querySelector('input[type="date"]').value;
-            if(checkin) {
-                alert("Checking availability for Luxuryh Semse Suites... \n(This is a demo)");
-            } else {
-                alert("Please select dates.");
-            }
-        });
 
-        // Random Hover Effect for Experience Cards
-        const cards = document.querySelectorAll('.service-card-icon');
-        cards.forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                // Remove existing effects just in case
-                card.classList.remove('hover-red', 'hover-gold');
-                // Randomly choose red (0) or gold (1)
-                const randomClass = Math.random() < 0.5 ? 'hover-red' : 'hover-gold';
-                card.classList.add(randomClass);
-            });
-            card.addEventListener('mouseleave', () => {
-                card.classList.remove('hover-red', 'hover-gold');
-            });
+            bookingSubmitBtn.disabled = true;
+            bookingSubmitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Sending...';
+            bookingStatus.style.display = 'none';
+
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/royalhotelbiyagama@gmail.com', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(bookingForm)
+                });
+
+                if (!response.ok) throw new Error('Request failed');
+
+                bookingStatus.textContent = "Thank you! Your inquiry has been sent — our front desk team will contact you shortly.";
+                bookingStatus.style.color = '#1EBE5D';
+                bookingStatus.style.display = 'block';
+                bookingForm.reset();
+            } catch (err) {
+                bookingStatus.textContent = "Sorry, something went wrong. Please call us at 011 248 7828 or message us on WhatsApp instead.";
+                bookingStatus.style.color = 'var(--primary-red)';
+                bookingStatus.style.display = 'block';
+            } finally {
+                bookingSubmitBtn.disabled = false;
+                bookingSubmitBtn.innerHTML = '<i class="bi bi-send-fill"></i> Submit Room Inquiry';
+            }
         });
     </script>
 </body>
