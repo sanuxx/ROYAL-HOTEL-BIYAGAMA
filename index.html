@@ -974,8 +974,66 @@
         .dining-strip img { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); display: block; }
         @media (max-width: 768px) { .dining-strip { grid-template-columns: 1fr; } }
 
+/* ===== EVENTS PAGE ===== */
+        .ev-step h4 { color: #fff; }
+        .ev-dark .badge-budget { color: var(--accent-gold-light); border-color: rgba(212,175,55,.5); background: rgba(212,175,55,.12); }
+
+        .ev-marquee { overflow: hidden; background: var(--primary-red); color: var(--accent-gold-light); padding: 14px 0; margin-top: 0; }
+        .ev-marquee div { display: flex; gap: 48px; white-space: nowrap; width: max-content; animation: evScroll 28s linear infinite; font-family: var(--font-heading); letter-spacing: 2px; text-transform: uppercase; font-size: .9rem; }
+        @keyframes evScroll { to { transform: translateX(-50%); } }
+
+        .ev-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; }
+        .ev-type { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 30px 24px; text-align: center; box-shadow: var(--shadow-sm); transition: transform .35s ease, box-shadow .35s ease; }
+        .ev-type:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .ev-type i { width: 64px; height: 64px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.7rem; color: var(--accent-gold); background: var(--primary-red); border-radius: 50%; margin-bottom: 16px; }
+        .ev-type h4 { margin-bottom: 8px; font-size: 1.15rem; }
+        .ev-type p { font-size: .9rem; color: var(--text-muted); }
+
+        .ev-story { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .ev-story + .ev-story { margin-top: 80px; }
+        .ev-story.flip .ev-story-img { order: 2; }
+        .ev-story-img { position: relative; }
+        .ev-story-img img { width: 100%; height: 440px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 4px solid #fff; }
+        .ev-tag { position: absolute; left: 20px; top: 20px; background: var(--accent-gold); color: #111; font-weight: 700; font-size: .75rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; }
+        .ev-story h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 10px 0 14px; color: var(--primary-red); }
+        .ev-story p { color: var(--text-muted); margin-bottom: 16px; }
+        .ev-list { list-style: none; margin: 0 0 22px; }
+        .ev-list li { padding: 6px 0 6px 28px; position: relative; font-size: .95rem; }
+        .ev-list li::before { content: "\2726"; position: absolute; left: 0; color: var(--accent-gold); }
+
+        .ev-dark { background: linear-gradient(135deg, #1a0606 0%, #3a0a0a 100%); color: #fff; }
+        .ev-dark .section-title { color: #fff; }
+        .ev-dark .section-title span { color: var(--accent-gold-light); }
+        .ev-dark .section-subtitle { color: rgba(255,255,255,.75); }
+        .ev-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; counter-reset: step; }
+        .ev-step { border: 1px solid rgba(212,175,55,.35); border-radius: var(--radius-md); padding: 28px 22px; background: rgba(255,255,255,.04); counter-increment: step; }
+        .ev-step::before { content: "0" counter(step); display: block; font-family: var(--font-heading); font-size: 2.4rem; font-weight: 700; color: var(--accent-gold); margin-bottom: 8px; }
+        .ev-step h4 { margin-bottom: 6px; }
+        .ev-step p { font-size: .9rem; opacity: .8; }
+
+        .ev-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+        .ev-gallery img { width: 100%; height: 240px; object-fit: cover; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); transition: transform .4s ease; display: block; }
+        .ev-gallery picture { overflow: hidden; border-radius: var(--radius-sm); display: block; }
+        .ev-gallery picture:hover img { transform: scale(1.07); }
+
+        .ev-cta { text-align: center; }
+        .ev-cta h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 14px; }
+        .ev-cta p { max-width: 560px; margin: 0 auto 26px; color: var(--text-muted); }
+        .ev-cta .btn { margin: 6px; }
+
+        @media (max-width: 992px) {
+            .ev-types, .ev-steps, .ev-gallery { grid-template-columns: repeat(2, 1fr); }
+            .ev-story { grid-template-columns: 1fr; gap: 28px; }
+            .ev-story.flip .ev-story-img { order: 0; }
+        }
+        @media (max-width: 560px) {
+            .ev-types, .ev-steps, .ev-gallery { grid-template-columns: 1fr; }
+            .ev-story-img img { height: 300px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .ev-marquee div { animation: none; } }
+
         /* --- POLISH --- */
-        section[id] { scroll-margin-top: 90px; }
+        section[id], #events { scroll-margin-top: 90px; }
         .section-title { letter-spacing: -0.5px; }
         .section-subtitle { max-width: 640px; margin-left: auto; margin-right: auto; }
         .room-card, .facility-card, .attraction-card, .review-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
@@ -1624,6 +1682,7 @@
                 <li><a href="#facilities" class="nav-link">Facilities</a></li>
                 <li><a href="#dining" class="nav-link">Restaurant</a></li>
                 <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
 
@@ -1795,8 +1854,9 @@
                 <div class="room-card fade-in-element">
                     <div class="room-img-wrapper">
                         <picture>
-                            <source srcset="royal-hotel-family-room.webp" type="image/webp">
-                            <img src="royal-hotel-family-room.jpg" alt="Family Room Royal Hotel Biyagama" loading="lazy" decoding="async">
+                            <!-- Photo: Juliana Morales Ramírez via Unsplash (Unsplash License) -->
+                            <source srcset="royal-hotel-family-room-new.webp" type="image/webp">
+                            <img src="royal-hotel-family-room-new.jpg" alt="Spacious Family Room with two double beds" loading="lazy" decoding="async">
                         </picture>
                         <span class="room-badge">Family Friendly</span>
                     </div>
@@ -1872,7 +1932,7 @@
 
                 <div class="facility-card fade-in-element">
                     <div class="facility-icon"><i class="bi bi-people"></i></div>
-                    <h4>Events & Celebrations</h4>
+                    <h4><a href="#events" style="color:inherit">Events & Celebrations</a></h4>
                     <p>Versatile spaces and personalized planning for weddings, corporate gatherings, birthdays and private functions.</p>
                 </div>
 
@@ -1968,6 +2028,129 @@
             </div>
         </div>
     </section>
+
+    <!-- EVENTS & CELEBRATIONS -->
+    <div id="events">
+<div class="ev-marquee" aria-hidden="true">
+        <div>
+            <span>Weddings</span><span>&#10022;</span><span>Birthdays</span><span>&#10022;</span><span>Corporate Events</span><span>&#10022;</span><span>Private Functions</span><span>&#10022;</span><span>Romantic Dinners</span><span>&#10022;</span><span>Takeaway &amp; Catering</span><span>&#10022;</span>
+            <span>Weddings</span><span>&#10022;</span><span>Birthdays</span><span>&#10022;</span><span>Corporate Events</span><span>&#10022;</span><span>Private Functions</span><span>&#10022;</span><span>Romantic Dinners</span><span>&#10022;</span><span>Takeaway &amp; Catering</span><span>&#10022;</span>
+        </div>
+    </div>
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in-element">
+                <span class="badge-budget">What We Host</span>
+                <h2 class="section-title">One Venue, <span>Many Celebrations</span></h2>
+                <p class="section-subtitle">Versatile spaces and personalized planning, so the day feels like yours.</p>
+            </div>
+            <div class="ev-types">
+                <div class="ev-type fade-in-element"><i class="bi bi-gem"></i><h4>Weddings</h4><p>Engagements, receptions and wedding celebrations planned around your vision.</p></div>
+                <div class="ev-type fade-in-element"><i class="bi bi-balloon-heart"></i><h4>Birthday Parties</h4><p>From intimate family gatherings to lively parties with friends.</p></div>
+                <div class="ev-type fade-in-element"><i class="bi bi-briefcase"></i><h4>Corporate Gatherings</h4><p>Meetings, team dinners and staff events with reliable service.</p></div>
+                <div class="ev-type fade-in-element"><i class="bi bi-house-heart"></i><h4>Private Functions</h4><p>Family get-togethers and special occasions, big or small.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding section-alt-bg">
+        <div class="container">
+            <div class="ev-story fade-in-element">
+                <div class="ev-story-img">
+                    <picture><source srcset="royal-hotel-courtyard.webp" type="image/webp"><img src="royal-hotel-courtyard.jpg" alt="Royal Hotel courtyard" loading="lazy" decoding="async"></picture>
+                    <span class="ev-tag">Weddings</span>
+                </div>
+                <div>
+                    <span class="badge-budget">Wedding Celebrations</span>
+                    <h3>Say &ldquo;Yes&rdquo; In A Setting You&rsquo;ll Remember</h3>
+                    <p>Our leafy courtyard, warm wooden interiors and glowing evening lights make a beautiful backdrop for your wedding celebrations. Our team works with you on the menu, the layout and the little details.</p>
+                    <ul class="ev-list">
+                        <li>Personalized planning with our events team</li>
+                        <li>Full restaurant menu and tailored catering</li>
+                        <li>Secure on-site parking for your guests</li>
+                        <li>Rooms available for family and out-of-town guests</li>
+                    </ul>
+                    <button type="button" class="btn btn-primary" onclick="openWhatsAppEvent('wedding')"><i class="bi bi-whatsapp"></i> Enquire About Weddings</button>
+                </div>
+            </div>
+
+            <div class="ev-story flip fade-in-element">
+                <div class="ev-story-img">
+                    <picture><source srcset="royal-hotel-terrace-dining.webp" type="image/webp"><img src="royal-hotel-terrace-dining.jpg" alt="Terrace dining at Royal Hotel" loading="lazy" decoding="async"></picture>
+                    <span class="ev-tag">Your Special Day</span>
+                </div>
+                <div>
+                    <span class="badge-budget">Private &amp; Family Functions</span>
+                    <h3>Your Special Occasion, Made Royal</h3>
+                    <p>Birthdays, anniversaries, get-togethers or corporate dinners &mdash; tell us the occasion and we will take care of the rest, from table setup to a menu your guests will enjoy.</p>
+                    <ul class="ev-list">
+                        <li>Birthday parties and family celebrations</li>
+                        <li>Corporate gatherings and team dinners</li>
+                        <li>Sizzlers, Kottu, Chinese &amp; Indian dishes, pastas and pub bites</li>
+                    </ul>
+                    <button type="button" class="btn btn-primary" onclick="openWhatsAppEvent('private function')"><i class="bi bi-whatsapp"></i> Plan A Celebration</button>
+                </div>
+            </div>
+
+            <div class="ev-story fade-in-element">
+                <div class="ev-story-img">
+                    <picture><source srcset="royal-hotel-reception.webp" type="image/webp"><img src="royal-hotel-reception.jpg" alt="Royal Hotel at night" loading="lazy" decoding="async"></picture>
+                    <span class="ev-tag">Date Night</span>
+                </div>
+                <div>
+                    <span class="badge-budget">Romantic Evenings</span>
+                    <h3>A Beautiful Day Together</h3>
+                    <p>Spend a beautiful day with someone special. Share a candle-lit dinner under the string lights, order sizzlers and cocktails from the bar, or stay the night in one of our comfortable air-conditioned rooms.</p>
+                    <button type="button" class="btn btn-primary" onclick="openWhatsAppEvent('romantic dinner')"><i class="bi bi-whatsapp"></i> Reserve A Table</button>
+                </div>
+            </div>
+
+            <div class="ev-story flip fade-in-element">
+                <div class="ev-story-img">
+                    <picture><source srcset="royal-hotel-sizzler.webp" type="image/webp"><img src="royal-hotel-sizzler.jpg" alt="Sizzling hot plate" loading="lazy" decoding="async"></picture>
+                    <span class="ev-tag">Match Day</span>
+                </div>
+                <div>
+                    <span class="badge-budget">Takeaway &amp; Catering</span>
+                    <h3>Match Day, Made Delicious</h3>
+                    <p>Watching the cricket at home with family and friends? Get Royal Hotel&rsquo;s food on your table. Order takeaway or tailored catering for the whole crowd and enjoy the game without leaving the sofa.</p>
+                    <ul class="ev-list">
+                        <li>Takeaway for rice &amp; curry, Kottu, fried rice and short eats</li>
+                        <li>Tailored catering for gatherings of any size</li>
+                        <li>Open daily 10:00 AM &ndash; 12:00 Midnight</li>
+                    </ul>
+                    <button type="button" class="btn btn-primary" onclick="openWhatsAppEvent('takeaway or catering order')"><i class="bi bi-whatsapp"></i> Order Takeaway</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding ev-dark">
+        <div class="container">
+            <div class="text-center fade-in-element">
+                <span class="badge-budget">How It Works</span>
+                <h2 class="section-title">Plan Your Event In <span>4 Easy Steps</span></h2>
+                <p class="section-subtitle">No complicated forms &mdash; just a quick chat with our team.</p>
+            </div>
+            <div class="ev-steps">
+                <div class="ev-step fade-in-element"><h4>Tell Us</h4><p>Send us the occasion, date and approximate number of guests.</p></div>
+                <div class="ev-step fade-in-element"><h4>Choose</h4><p>Pick from our menu categories and let us suggest options.</p></div>
+                <div class="ev-step fade-in-element"><h4>Confirm</h4><p>We confirm the details, arrangements and booking with you.</p></div>
+                <div class="ev-step fade-in-element"><h4>Celebrate</h4><p>Arrive, relax and enjoy &mdash; we take care of everything else.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding section-alt-bg">
+        <div class="container ev-cta fade-in-element">
+            <span class="badge-budget">Let&rsquo;s Talk</span>
+            <h2 class="section-title">Ready To Plan Your <span>Celebration?</span></h2>
+            <p>Message us on WhatsApp or call the hotline and our team will help you plan the perfect event.</p>
+            <button type="button" class="btn btn-primary" onclick="openWhatsAppEvent()"><i class="bi bi-whatsapp"></i> WhatsApp 076 550 5075</button>
+            <a href="tel:+94112487828" class="btn btn-outline-gold"><i class="bi bi-telephone-fill"></i> Call 011 248 7828</a>
+        </div>
+    </section>
+    </div>
 
     <!-- GALLERY SECTION -->
     <section id="gallery" class="section-padding section-alt-bg">
@@ -2318,6 +2501,7 @@
                         <li><a href="#rooms">Rooms & Rates</a></li>
                         <li><a href="#facilities">Facilities</a></li>
                         <li><a href="#dining">Restaurant</a></li>
+                        <li><a href="#events">Events</a></li>
                     </ul>
                 </div>
 
@@ -2327,7 +2511,7 @@
                         <li><a href="#rooms">Standard AC Room</a></li>
                         <li><a href="#rooms">Deluxe Double Room</a></li>
                         <li><a href="#rooms">Family Suite Room</a></li>
-                        <li><a href="#facilities">Event & Party Hall</a></li>
+                        <li><a href="#events">Event & Party Hall</a></li>
                     </ul>
                 </div>
 
@@ -2438,6 +2622,11 @@
                 ? ` I would like to book the ${roomName}.`
                 : ` I would like to check room availability.`;
             window.open(`https://wa.me/94765505075?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function openWhatsAppEvent(kind) {
+            const msg = "Hello Royal Hotel Biyagama! I would like to enquire about " + (kind ? "a " + kind : "hosting an event") + ".";
+            window.open("https://wa.me/94765505075?text=" + encodeURIComponent(msg), "_blank");
         }
 
         function openWhatsAppDining() {
