@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Royal Hotel Biyagama | Affordable & Comfortable Family Hotel</title>
-    <meta name="description" content="Welcome to Royal Hotel Biyagama. Clean, budget-friendly AC rooms, authentic local Sri Lankan dining, free Wi-Fi, and warm hospitality at 540/A/2 Samurdhi Mawatha, Biyagama.">
-    <meta name="keywords" content="Royal Hotel Biyagama, budget hotel Biyagama, affordable accommodation Biyagama, family hotel Sri Lanka, BOI Biyagama rooms, cheap hotel Biyagama">
+    <title>Royal Hotel Biyagama | Comfortable Stays, Dining & Events</title>
+    <meta name="description" content="Royal Hotel Biyagama since 2012: comfortable AC rooms, restaurant and pub dining, event spaces for weddings and parties, free Wi-Fi and warm hospitality at 540/A/2 Samurdhi Mawatha, Biyagama.">
+    <meta name="keywords" content="Royal Hotel Biyagama, hotel Biyagama, accommodation Biyagama, restaurant Biyagama, pub Biyagama, wedding and event venue Biyagama, BOI Biyagama rooms, Kelaniya hotel">
     <meta name="theme-color" content="#8B0000">
 
     <!-- Favicon (inline SVG — gold "R" crest, no extra file needed) -->
@@ -14,12 +14,12 @@
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Royal Hotel Biyagama">
-    <meta property="og:title" content="Royal Hotel Biyagama | Affordable & Comfortable Family Hotel">
-    <meta property="og:description" content="Clean, budget-friendly AC rooms, authentic local Sri Lankan dining, free Wi-Fi, and warm hospitality at 540/A/2 Samurdhi Mawatha, Biyagama.">
+    <meta property="og:title" content="Royal Hotel Biyagama | Comfortable Stays, Dining & Events">
+    <meta property="og:description" content="Comfortable AC rooms, restaurant and pub dining, event spaces, free Wi-Fi and warm hospitality at 540/A/2 Samurdhi Mawatha, Biyagama. Since 2012.">
     <meta property="og:image" content="royal-hotel-exterior.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Royal Hotel Biyagama | Affordable & Comfortable Family Hotel">
-    <meta name="twitter:description" content="Clean, budget-friendly AC rooms, authentic local Sri Lankan dining, free Wi-Fi, and warm hospitality in Biyagama.">
+    <meta name="twitter:title" content="Royal Hotel Biyagama | Comfortable Stays, Dining & Events">
+    <meta name="twitter:description" content="Comfortable AC rooms, restaurant and pub dining, event spaces and warm hospitality in Biyagama. Since 2012.">
     <meta name="twitter:image" content="royal-hotel-exterior.jpg">
 
     <!-- Structured data for search engines -->
@@ -28,10 +28,12 @@
         "@context": "https://schema.org",
         "@type": "LodgingBusiness",
         "name": "Royal Hotel Biyagama",
-        "description": "Clean, budget-friendly AC rooms, authentic local Sri Lankan dining, free Wi-Fi, and warm hospitality in Biyagama.",
+        "description": "Comfortable AC rooms, restaurant and pub dining, event spaces and warm hospitality in Biyagama. Since 2012.",
         "image": "royal-hotel-exterior.jpg",
         "telephone": "+94112487828",
         "priceRange": "Rs. 4,500 - Rs. 8,500",
+        "foundingDate": "2012",
+        "openingHours": "Mo-Su 10:00-24:00",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "540/A/2 Samurdhi Mawatha",
@@ -44,7 +46,9 @@
             { "@type": "LocationFeatureSpecification", "name": "Air Conditioning" },
             { "@type": "LocationFeatureSpecification", "name": "Free Parking" },
             { "@type": "LocationFeatureSpecification", "name": "24-Hour Front Desk" },
-            { "@type": "LocationFeatureSpecification", "name": "On-site Restaurant" }
+            { "@type": "LocationFeatureSpecification", "name": "On-site Restaurant & Pub" },
+            { "@type": "LocationFeatureSpecification", "name": "Event & Function Spaces" },
+            { "@type": "LocationFeatureSpecification", "name": "Takeaway & Catering" }
         ]
     }
     </script>
@@ -591,7 +595,7 @@
 
         .booking-bar-inner {
             display: grid;
-            grid-template-columns: auto 1fr 1fr auto;
+            grid-template-columns: auto 1fr 1fr 1.2fr auto auto;
             align-items: stretch;
             min-height: 80px;
             max-width: 1200px;
@@ -647,6 +651,16 @@
             width: 100%;
         }
 
+        .booking-select { appearance: none; -webkit-appearance: none; }
+        .booking-select option { color: #111; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .hero-btn-secondary { background: transparent; color: #fff; border: 1px solid rgba(212,175,55,0.7); box-shadow: none; cursor: pointer; }
+        .hero-btn-secondary:hover { background: var(--accent-gold); color: #111; }
+        .menu-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+        .menu-tags span { font-size: 0.8rem; padding: 5px 12px; border: 1px solid rgba(212,175,55,0.6); border-radius: 999px; }
+        .dining-notes { font-size: 0.85rem; opacity: 0.85; margin: 0 0 18px; padding-left: 18px; }
+        .dining-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .rate-note { text-align: center; font-size: 0.85rem; opacity: 0.8; margin-top: 24px; }
         .booking-date-display::-webkit-calendar-picker-indicator {
             filter: invert(1) opacity(0.5);
             cursor: pointer;
@@ -804,20 +818,22 @@
         .about-highlights {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin: 25px 0 35px 0;
+            gap: 18px;
+            margin: 25px 0 25px 0;
         }
 
         .highlight-item {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
-            font-size: 0.95rem;
-            font-weight: 600;
+            font-size: 0.9rem;
+            font-weight: 400;
+            line-height: 1.5;
             color: var(--secondary-dark);
         }
 
         .highlight-item i {
+            margin-top: 3px;
             color: var(--primary-red);
             font-size: 1.2rem;
         }
@@ -1685,12 +1701,8 @@
                 padding: 0;
             }
             .booking-field {
-                border-right: 1px solid rgba(255,255,255,0.12);
-                padding: 0 16px 0 0;
-            }
-            .booking-field:nth-child(3) {
                 border-right: none;
-                padding: 0 0 0 16px;
+                padding: 0;
             }
             .booking-cta {
                 grid-column: 1 / -1;
@@ -1728,7 +1740,7 @@
     <div id="preloader">
         <div class="spinner"></div>
         <h4 class="preloader-title">ROYAL HOTEL BIYAGAMA</h4>
-        <p class="preloader-subtitle">Affordable & Comfortable Family Accommodation</p>
+        <p class="preloader-subtitle">Comfortable Stays, Great Food &amp; Events in Biyagama</p>
     </div>
 
     <!-- TOP SCROLL PROGRESS BAR -->
@@ -1753,10 +1765,12 @@
             <!-- CENTER: Nav Links -->
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">Accommodation</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#rooms" class="nav-link">Rooms</a></li>
                 <li><a href="#facilities" class="nav-link">Facilities</a></li>
                 <li><a href="#dining" class="nav-link">Restaurant</a></li>
                 <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
 
             <!-- RIGHT: CTA -->
@@ -1781,15 +1795,21 @@
         <!-- Bottom-anchored split content: headline left, copy + CTA right -->
         <div class="hero-main">
             <div class="hero-bottom-row">
-                <h1 class="hero-headline hero-reveal">Your<em>Dream Stay</em></h1>
+                <h1 class="hero-headline hero-reveal">Comfortable Stays<em>Great Food &amp; Events</em></h1>
 
                 <div class="hero-side">
-                    <p class="hero-subtitle hero-reveal">Clean rooms, warm hospitality &amp; great value in the heart of Biyagama.</p>
+                    <p class="hero-subtitle hero-reveal">Clean AC rooms, a full restaurant menu &amp; function space &mdash; warm hospitality and great value in the heart of Biyagama.</p>
 
                     <div class="hero-actions hero-reveal">
                         <a href="#rooms" class="btn btn-luxury-gold">
-                            <i class="bi bi-door-open"></i> View Rooms &amp; Rates
+                            <i class="bi bi-door-open"></i> Rooms &amp; Rates
                         </a>
+                        <a href="#dining" class="btn btn-luxury-gold hero-btn-secondary">
+                            <i class="bi bi-cup-hot"></i> Food Menu
+                        </a>
+                        <button type="button" onclick="openWhatsAppBooking()" class="btn btn-luxury-gold hero-btn-secondary">
+                            <i class="bi bi-whatsapp"></i> WhatsApp Booking
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1804,26 +1824,43 @@
                     <h4>Reservation</h4>
                 </div>
 
-                <!-- Date field -->
+                <!-- Check-in -->
                 <div class="booking-field">
-                    <label>Choose Date</label>
+                    <label for="checkin-date">Check-in</label>
                     <input type="date" class="booking-date-display" id="checkin-date" title="Select check-in date">
                 </div>
 
-                <!-- Adults -->
+                <!-- Check-out -->
                 <div class="booking-field">
-                    <label>Adults</label>
+                    <label for="checkout-date">Check-out</label>
+                    <input type="date" class="booking-date-display" id="checkout-date" title="Select check-out date">
+                </div>
+
+                <!-- Room type -->
+                <div class="booking-field">
+                    <label for="room-type">Room Type</label>
+                    <select id="room-type" class="booking-date-display booking-select">
+                        <option value="">Any room</option>
+                        <option value="Standard AC Room (Rs. 4,500)">Standard AC</option>
+                        <option value="Deluxe Double Room (Rs. 6,000)">Deluxe Double</option>
+                        <option value="Spacious Family Room (Rs. 8,500)">Family Room</option>
+                    </select>
+                </div>
+
+                <!-- Guests -->
+                <div class="booking-field">
+                    <label>Guests</label>
                     <div class="booking-counter">
-                        <button class="counter-btn" onclick="changeCount('adults', -1)">−</button>
+                        <button type="button" class="counter-btn" aria-label="Fewer guests" onclick="changeCount('adults', -1)">&minus;</button>
                         <span class="counter-val" id="adults-val">1</span>
-                        <button class="counter-btn" onclick="changeCount('adults', 1)">+</button>
+                        <button type="button" class="counter-btn" aria-label="More guests" onclick="changeCount('adults', 1)">+</button>
                     </div>
                 </div>
 
                 <!-- CTA -->
                 <div class="booking-cta">
                     <button type="button" onclick="openWhatsAppBooking()" class="btn-check-avail">
-                        <i class="bi bi-whatsapp"></i> Check Availability
+                        <i class="bi bi-whatsapp"></i> Request Availability
                     </button>
                 </div>
 
@@ -1842,31 +1879,33 @@
                         <img src="royal-hotel-reception.jpg" alt="Royal Hotel Biyagama Welcoming Reception" class="about-img-main" loading="lazy" decoding="async">
                     </picture>
                     <div class="about-badge-card">
-                        <h4>100% Genuine</h4>
-                        <p>Comfortable accommodation for families, workers & travelers</p>
+                        <h4>Since 2012</h4>
+                        <p>Trusted stays, dining &amp; events in Biyagama</p>
                     </div>
                 </div>
 
                 <div class="about-content fade-in-element">
                     <span class="badge-budget">About Royal Hotel</span>
-                    <h2 class="section-title">Your Trustworthy & <span>Budget-Friendly</span> Choice</h2>
-                    <p>Conveniently located at Samurdhi Mawatha in Biyagama, Royal Hotel is dedicated to providing high-value accommodation without unnecessary expensive extras.</p>
-                    <p>Whether you are visiting for work in the Biyagama Export Processing Zone, traveling with family, or seeking a quiet place to stay near Kelaniya, we welcome you with genuine Sri Lankan hospitality, clean environment, and dependable service.</p>
+                    <h2 class="section-title">Comfort, Dining &amp; <span>Celebrations</span> Under One Roof</h2>
+                    <p>Established in 2012, Royal Hotel Biyagama has grown into a trusted destination for warm Sri Lankan hospitality, comfortable stays, and memorable dining in the heart of Biyagama. Located at 540/A/2 Samurdhi Mawatha, just minutes from the Biyagama Export Processing Zone and Kelaniya, we bring together convenience, comfort, and great value.</p>
+                    <p>Whether you are visiting for business, enjoying a family getaway, stopping by for a meal, or hosting a special celebration, our team is dedicated to genuine service and a welcoming atmosphere.</p>
 
                     <div class="about-highlights">
                         <div class="highlight-item">
-                            <i class="bi bi-check-circle-fill"></i> Clean & Hygienic Rooms
+                            <i class="bi bi-check-circle-fill"></i> <span><strong>Accommodation:</strong> Air-conditioned Standard, Deluxe Double &amp; Family Rooms with 24/7 hot water, free Wi-Fi and daily housekeeping</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="bi bi-check-circle-fill"></i> 24/7 Hot Water Bathrooms
+                            <i class="bi bi-check-circle-fill"></i> <span><strong>Dining &amp; Pub:</strong> Rice &amp; Curry, sizzling hot plates, Kottu, Chinese &amp; Indian specialties, pastas, pub bites and cocktails</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="bi bi-check-circle-fill"></i> Friendly 24-Hour Desk
+                            <i class="bi bi-check-circle-fill"></i> <span><strong>Events:</strong> Weddings, corporate gatherings, birthdays and private functions with personalized planning</span>
                         </div>
                         <div class="highlight-item">
-                            <i class="bi bi-check-circle-fill"></i> Authentic Sri Lankan Meals
+                            <i class="bi bi-check-circle-fill"></i> <span><strong>Convenience:</strong> 24-hour reception, secure parking, takeaway and tailored catering</span>
                         </div>
                     </div>
+
+                    <p><strong>Our Promise:</strong> Great hospitality should be honest, accessible, and memorable. From meals made fresh to order to attentive room and event service, every detail is designed so you feel right at home.</p>
 
                     <a href="#contact" class="btn btn-primary">
                         <i class="bi bi-envelope"></i> Get Room Availability
@@ -1880,7 +1919,7 @@
     <section id="rooms" class="section-padding section-alt-bg">
         <div class="container">
             <div class="text-center fade-in-element">
-                <span class="badge-budget">Honest Pricing</span>
+                <span class="badge-budget">Rooms &amp; Rates</span>
                 <h2 class="section-title">Clean & Comfortable <span>Rooms</span></h2>
                 <p class="section-subtitle">All our rooms are carefully maintained with clean linens, air conditioning, and en-suite bathrooms for a restful stay.</p>
             </div>
@@ -1893,7 +1932,7 @@
                             <source srcset="royal-hotel-standard-room.webp" type="image/webp">
                             <img src="royal-hotel-standard-room.jpg" alt="Standard Room Royal Hotel Biyagama" loading="lazy" decoding="async">
                         </picture>
-                        <span class="room-badge">Best Budget Choice</span>
+                        <span class="room-badge">Best Value</span>
                     </div>
                     <div class="room-details">
                         <div class="room-header">
@@ -1916,7 +1955,7 @@
                         <p class="room-description">Comfortable standard room equipped with a cozy double bed, air conditioning, wall TV, and private bathroom with hot shower facilities.</p>
 
                         <button type="button" onclick="openWhatsAppBooking('Standard AC Room (Rs. 4,500)')" class="btn btn-outline-gold btn-block">
-                            <i class="bi bi-whatsapp icon-whatsapp"></i> Reserve via WhatsApp
+                            <i class="bi bi-whatsapp icon-whatsapp"></i> Book This Room
                         </button>
                     </div>
                 </div>
@@ -1951,7 +1990,7 @@
                         <p class="room-description">Spacious double room featuring a king-size comfortable bed, desk area, satellite TV, quiet air conditioning, and fresh toiletries.</p>
 
                         <button type="button" onclick="openWhatsAppBooking('Deluxe Double Room (Rs. 6,000)')" class="btn btn-primary btn-block">
-                            <i class="bi bi-whatsapp"></i> Reserve via WhatsApp
+                            <i class="bi bi-whatsapp"></i> Book This Room
                         </button>
                     </div>
                 </div>
@@ -1986,11 +2025,12 @@
                         <p class="room-description">Large, family-oriented room with two full-sized double beds, ample luggage storage space, clean bathroom, and warm family seating area.</p>
 
                         <button type="button" onclick="openWhatsAppBooking('Spacious Family Room (Rs. 8,500)')" class="btn btn-outline-gold btn-block">
-                            <i class="bi bi-whatsapp icon-whatsapp"></i> Reserve via WhatsApp
+                            <i class="bi bi-whatsapp icon-whatsapp"></i> Book This Room
                         </button>
                     </div>
                 </div>
             </div>
+            <p class="rate-note fade-in-element">Rates are per room, per night. Please confirm any applicable taxes or service charges with reception when booking.</p>
         </div>
     </section>
 
@@ -1999,7 +2039,7 @@
         <div class="container">
             <div class="text-center fade-in-element">
                 <span class="badge-budget">Hotel Amenities</span>
-                <h2 class="section-title">Everything You Need For A <span>Pleased Stay</span></h2>
+                <h2 class="section-title">Everything You Need For A <span>Comfortable Stay</span></h2>
                 <p class="section-subtitle">Practical facilities focused on comfort, cleanliness, convenience, and safety.</p>
             </div>
 
@@ -2030,14 +2070,14 @@
 
                 <div class="facility-card fade-in-element">
                     <div class="facility-icon"><i class="bi bi-cup-hot"></i></div>
-                    <h4>On-Site Restaurant</h4>
-                    <p>Delicious Sri Lankan Rice & Curry, Kottu, snacks, tea, and cold drinks.</p>
+                    <h4>Restaurant & Pub</h4>
+                    <p>Rice & Curry, sizzlers, Kottu, Chinese & Indian dishes, pastas, pub bites and cocktails.</p>
                 </div>
 
                 <div class="facility-card fade-in-element">
                     <div class="facility-icon"><i class="bi bi-people"></i></div>
-                    <h4>Event & Function Space</h4>
-                    <p>Clean hall space available for small family functions, birthdays, and gatherings.</p>
+                    <h4>Events & Celebrations</h4>
+                    <p>Versatile spaces and personalized planning for weddings, corporate gatherings, birthdays and private functions.</p>
                 </div>
 
                 <div class="facility-card fade-in-element">
@@ -2064,9 +2104,9 @@
                     <img src="royal-hotel-restaurant.jpg" alt="Royal Hotel Biyagama Restaurant Dining Area" class="dining-img" loading="lazy" decoding="async">
                 </picture>
                 <div class="dining-content">
-                    <span class="badge-budget badge-inline">A Variety Of Food</span>
+                    <span class="badge-budget badge-inline">Dining &amp; Pub</span>
                     <h3>A Full Menu Of Local & Familiar Favorites</h3>
-                    <p>Our on-site restaurant serves a wide variety of dishes — from authentic Sri Lankan rice & curry to Chinese-style fried rice, short eats, and refreshing beverages — prepared fresh daily. No fancy prices, just great taste for every guest.</p>
+                    <p>Enjoy an extensive menu of authentic Sri Lankan rice &amp; curry, sizzling hot plates, freshly made Kottu, Chinese and Indian specialties, creamy pastas and signature pub bites, with refreshing beverages and cocktails. Meals are made fresh to order. Takeaway and tailored catering are available.</p>
 
                     <div class="food-items">
                         <div class="food-item">
@@ -2095,9 +2135,24 @@
                         </div>
                     </div>
 
-                    <a href="tel:+94112487828" class="btn btn-primary self-start">
-                        <i class="bi bi-telephone-fill"></i> Order or Reserve Dining Table
-                    </a>
+                    <div class="menu-tags" aria-label="Menu categories">
+                        <span>Royal Sizzlers</span><span>Kottu &amp; Rice</span><span>Noodles &amp; Pasta</span><span>Indian Corner</span><span>Pub Bites</span>
+                    </div>
+
+                    <ul class="dining-notes">
+                        <li>Dishes are prepared fresh to order &mdash; ask our staff for current preparation times.</li>
+                        <li>Please tell us about any food allergies before ordering.</li>
+                        <li>Service charge, if applicable, will be confirmed at the restaurant.</li>
+                    </ul>
+
+                    <div class="dining-actions">
+                        <button type="button" class="btn btn-primary self-start" onclick="openWhatsAppDining()">
+                            <i class="bi bi-whatsapp"></i> Order or Reserve a Table
+                        </button>
+                        <a href="tel:+94112487828" class="btn btn-outline-gold self-start">
+                            <i class="bi bi-telephone-fill"></i> Call 011 248 7828
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2322,7 +2377,7 @@
                         <i class="bi bi-telephone-fill"></i>
                         <div>
                             <h5>Phone Inquiries</h5>
-                            <p><strong>011 248 7828</strong><br>076 550 5075 | 077 345 6789</p>
+                            <p><strong>011 248 7828</strong><br>076 550 5075</p>
                         </div>
                     </div>
 
@@ -2346,7 +2401,7 @@
                         <i class="bi bi-clock-fill"></i>
                         <div>
                             <h5>Operating Hours</h5>
-                            <p>Front Desk & Check-in: 24/7 Available</p>
+                            <p>Open Daily: 10:00 AM &ndash; 12:00 Midnight<br>24-Hour Reception for Resident Guests</p>
                         </div>
                     </div>
                 </div>
@@ -2417,7 +2472,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <h3>Royal Hotel Biyagama</h3>
-                    <p>Your clean, comfortable, and affordable home away from home in Biyagama. Providing reliable Sri Lankan hospitality at honest rates.</p>
+                    <p>Comfortable stays, great food and memorable events in the heart of Biyagama. Warm Sri Lankan hospitality since 2012.</p>
                 </div>
 
                 <div>
@@ -2450,7 +2505,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Royal Hotel Biyagama. All Rights Reserved. Clean & Affordable Accommodation.</p>
+                <p>&copy; 2026 Royal Hotel Biyagama. All Rights Reserved. Comfortable Stays, Dining &amp; Events.</p>
             </div>
         </div>
     </footer>
@@ -2553,6 +2608,10 @@
         function openWhatsAppBooking(roomName = '') {
             const dateInput = document.getElementById('checkin-date');
             const selectedDate = dateInput ? dateInput.value : '';
+            const outEl = document.getElementById('checkout-date');
+            const checkout = outEl ? outEl.value : '';
+            const typeEl = document.getElementById('room-type');
+            if (!roomName && typeEl) roomName = typeEl.value;
             const adultsVal = document.getElementById('adults-val') ? document.getElementById('adults-val').textContent : '1';
             
             let message = "Hello Royal Hotel Biyagama!";
@@ -2563,7 +2622,10 @@
             }
             
             if (selectedDate) {
-                message += ` Date: ${selectedDate}.`;
+                message += ` Check-in: ${selectedDate}.`;
+            }
+            if (checkout) {
+                message += ` Check-out: ${checkout}.`;
             }
             if (adultsVal) {
                 message += ` Guests: ${adultsVal} person(s).`;
@@ -2571,6 +2633,11 @@
 
             const whatsappUrl = `https://wa.me/94765505075?text=${encodeURIComponent(message)}`;
             window.open(whatsappUrl, '_blank');
+        }
+
+        function openWhatsAppDining() {
+            const msg = "Hello Royal Hotel Biyagama! I would like to order food or reserve a dining table, and see the full menu.";
+            window.open(`https://wa.me/94765505075?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         // Set today's date as default in booking bar
@@ -2581,6 +2648,19 @@
             const dd = String(today.getDate()).padStart(2, '0');
             const el = document.getElementById('checkin-date');
             if (el) el.value = yyyy + '-' + mm + '-' + dd;
+            el.min = el.value;
+            const out = document.getElementById('checkout-date');
+            const fmt = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            if (out) {
+                out.value = fmt(new Date(today.getTime() + 86400000));
+                out.min = out.value;
+                el.addEventListener('change', function() {
+                    const n = new Date(el.value + 'T00:00:00');
+                    n.setDate(n.getDate() + 1);
+                    out.min = fmt(n);
+                    if (out.value <= el.value) out.value = fmt(n);
+                });
+            }
         })();
 
         // --- 5. SCROLL ANIMATIONS (INTERSECTION OBSERVER) ---
