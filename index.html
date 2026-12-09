@@ -994,6 +994,9 @@
         .ev-story.flip .ev-story-img { order: 2; }
         .ev-story-img { position: relative; }
         .ev-story-img img { width: 100%; height: 440px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 4px solid #fff; }
+        .ev-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .ev-collage img { height: 170px; }
+        .ev-collage img:first-child { grid-column: 1 / -1; height: 260px; }
         .ev-tag { position: absolute; left: 20px; top: 20px; background: var(--accent-gold); color: #111; font-weight: 700; font-size: .75rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; }
         .ev-story h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 10px 0 14px; color: var(--primary-red); }
         .ev-story p { color: var(--text-muted); margin-bottom: 16px; }
@@ -1029,6 +1032,8 @@
         @media (max-width: 560px) {
             .ev-types, .ev-steps, .ev-gallery { grid-template-columns: 1fr; }
             .ev-story-img img { height: 300px; }
+            .ev-collage img { height: 130px; }
+            .ev-collage img:first-child { height: 200px; }
         }
         @media (prefers-reduced-motion: reduce) { .ev-marquee div { animation: none; } }
 
@@ -2056,7 +2061,7 @@
         <div class="container">
             <div class="ev-story fade-in-element">
                 <div class="ev-story-img">
-                    <picture><source srcset="royal-hotel-banquet-hall.webp" type="image/webp"><img src="royal-hotel-banquet-hall.jpg" alt="Royal Hotel function hall set up for a celebration" loading="lazy" decoding="async" style="object-position:center 55%"></picture>
+                    <div class="ev-collage"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Bride holding a wedding bouquet" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=80" alt="Floral wedding arch" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80" alt="Couple holding hands with wedding rings" loading="lazy" decoding="async"></div>
                     <span class="ev-tag">Weddings</span>
                 </div>
                 <div>
@@ -2075,7 +2080,7 @@
 
             <div class="ev-story flip fade-in-element">
                 <div class="ev-story-img">
-                    <picture><source srcset="royal-hotel-terrace-dining.webp" type="image/webp"><img src="royal-hotel-terrace-dining.jpg" alt="Terrace dining at Royal Hotel" loading="lazy" decoding="async"></picture>
+                    <div class="ev-collage"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80" alt="Elegantly set celebration table with flowers" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Long family banquet table" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80" alt="Guests celebrating under string lights" loading="lazy" decoding="async"></div>
                     <span class="ev-tag">Your Special Day</span>
                 </div>
                 <div>
@@ -2093,7 +2098,7 @@
 
             <div class="ev-story fade-in-element">
                 <div class="ev-story-img">
-                    <picture><source srcset="royal-hotel-reception.webp" type="image/webp"><img src="royal-hotel-reception.jpg" alt="Royal Hotel at night" loading="lazy" decoding="async"></picture>
+                    <div class="ev-collage"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Candle-lit romantic dinner for two" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=80" alt="Cocktail being poured at the bar" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Warm, moody restaurant interior" loading="lazy" decoding="async"></div>
                     <span class="ev-tag">Date Night</span>
                 </div>
                 <div>
@@ -2106,7 +2111,7 @@
 
             <div class="ev-story flip fade-in-element">
                 <div class="ev-story-img">
-                    <picture><source srcset="royal-hotel-sizzler.webp" type="image/webp"><img src="royal-hotel-sizzler.jpg" alt="Sizzling hot plate" loading="lazy" decoding="async"></picture>
+                    <div class="ev-collage"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Freshly prepared plates of food" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80" alt="Grilled platter for sharing" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80" alt="Freshly baked pizza" loading="lazy" decoding="async"></div>
                     <span class="ev-tag">Match Day</span>
                 </div>
                 <div>
