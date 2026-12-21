@@ -970,7 +970,30 @@
         }
 
         /* --- GALLERY SECTION --- */
-        .dining-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+
+        .dining-policy { background: var(--bg-cream); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 16px 0; }
+        .dining-policy .container { display: flex; gap: 12px; align-items: flex-start; }
+        .dining-policy i { color: var(--accent-gold); font-size: 1.2rem; }
+        .dining-policy p { margin: 0; font-size: .85rem; color: var(--text-muted); }
+        /* PUB & BAR */
+        .pub-banner { position: relative; border-radius: var(--radius-lg); overflow: hidden; height: 340px; box-shadow: var(--shadow-md); margin-bottom: 30px; }
+        .pub-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pub-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,8,4,.82), rgba(20,8,4,.25) 70%); }
+        .pub-banner-text { position: absolute; z-index: 2; left: 40px; bottom: 36px; right: 40px; color: #fff; max-width: 520px; }
+        .pub-banner-text h3 { font-family: var(--font-heading); font-size: 2rem; margin: 0 0 8px; color: #fff; }
+        .pub-banner-text p { margin: 0; color: rgba(255,255,255,.85); }
+        .pub-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .pub-card { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); }
+        .pub-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .pub-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+        .pub-card-body { padding: 18px; }
+        .pub-card-body h4 { font-family: var(--font-heading); font-size: 1.1rem; margin: 0 0 6px; color: var(--primary-red); }
+        .pub-card-body p { margin: 0; font-size: .88rem; color: var(--text-muted); }
+        .pub-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+        .pub-note { text-align: center; font-size: .8rem; color: var(--text-muted); margin-top: 14px; }
+        @media (max-width: 992px) { .pub-cards { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 576px) { .pub-cards { grid-template-columns: 1fr; } .pub-banner { height: 280px; } .pub-banner-text { left: 22px; right: 22px; bottom: 22px; } .pub-banner-text h3 { font-size: 1.5rem; } }
+        .dining-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px; }
         .dining-strip img { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); display: block; }
         @media (max-width: 768px) { .dining-strip { grid-template-columns: 1fr; } }
 
@@ -1686,6 +1709,7 @@
                 <li><a href="#rooms" class="nav-link">Rooms</a></li>
                 <li><a href="#facilities" class="nav-link">Facilities</a></li>
                 <li><a href="#dining" class="nav-link">Restaurant</a></li>
+                <li><a href="#pub-bar" class="nav-link">Pub &amp; Bar</a></li>
                 <li><a href="#gallery" class="nav-link">Gallery</a></li>
                 <li><a href="#events" class="nav-link">Events</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -1798,7 +1822,7 @@
                         <div class="room-header">
                             <div>
                                 <h3>Standard AC Room</h3>
-                                <p class="room-meta">Ideal for solo travelers & workers</p>
+                                <p class="room-meta">Ideal for solo travelers &amp; business guests</p>
                             </div>
                             <div class="room-price">
                                 <span class="amount">Rs. 4,500</span>
@@ -1960,9 +1984,8 @@
         <div class="container">
             <div class="dining-wrapper fade-in-element">
                 <picture>
-                    <!-- Photo: Zoshua Colah via Unsplash (Unsplash License) -->
-                    <source srcset="royal-hotel-dining-feature.webp" type="image/webp">
-                    <img src="royal-hotel-dining-feature.jpg" alt="Sri Lankan rice and curry plate" class="dining-img" loading="lazy" decoding="async">
+                    <source srcset="royal-hotel-dining-table.webp" type="image/webp">
+                    <img src="royal-hotel-dining-table.jpg" alt="Sri Lankan rice and curry served in bowls on a banana leaf" class="dining-img" loading="lazy" decoding="async">
                 </picture>
                 <div class="dining-content">
                     <span class="badge-budget badge-inline">Dining &amp; Pub</span>
@@ -1999,13 +2022,6 @@
                     <div class="menu-tags" aria-label="Menu categories">
                         <span>Royal Sizzlers</span><span>Kottu &amp; Rice</span><span>Noodles &amp; Pasta</span><span>Indian Corner</span><span>Pub Bites</span>
                     </div>
-
-                    <ul class="dining-notes">
-                        <li>Dishes are prepared fresh to order &mdash; ask our staff for current preparation times.</li>
-                        <li>Please tell us about any food allergies before ordering.</li>
-                        <li>Service charge, if applicable, will be confirmed at the restaurant.</li>
-                    </ul>
-
                     <div class="dining-actions">
                         <button type="button" class="btn btn-primary self-start" onclick="openWhatsAppDining()">
                             <i class="bi bi-whatsapp"></i> Order or Reserve a Table
@@ -2022,16 +2038,61 @@
                     <img src="royal-hotel-sizzler.jpg" alt="Sizzling chicken hot plate" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                    <source srcset="royal-hotel-bar-drinks.webp" type="image/webp">
-                    <img src="royal-hotel-bar-drinks.jpg" alt="Bar drinks and cocktails" loading="lazy" decoding="async">
-                </picture>
-                <picture>
                     <source srcset="royal-hotel-terrace-dining.webp" type="image/webp">
                     <img src="royal-hotel-terrace-dining.jpg" alt="Royal Hotel terrace dining area" loading="lazy" decoding="async">
                 </picture>
             </div>
         </div>
     </section>
+
+    <!-- PUB & BAR SECTION -->
+    <section id="pub-bar" class="section-padding section-alt-bg">
+        <div class="container">
+            <div class="text-center fade-in-element">
+                <span class="badge-budget">Pub &amp; Bar</span>
+                <h2 class="section-title">Evenings At The <span>Royal Pub &amp; Bar</span></h2>
+                <p class="section-subtitle">Unwind after a long day with bites, cold drinks and good company.</p>
+            </div>
+            <div class="pub-banner fade-in-element">
+                <picture><source srcset="royal-hotel-terrace-dining.webp" type="image/webp"><img src="royal-hotel-terrace-dining.jpg" alt="Royal Hotel evening terrace and lounge" loading="lazy" decoding="async"></picture>
+                <div class="pub-banner-text">
+                    <h3>Warm Evenings, Cold Drinks</h3>
+                    <p>A relaxed spot for guests and locals, with an easy flow into private gatherings and functions.</p>
+                </div>
+            </div>
+            <div class="pub-cards">
+                <div class="pub-card fade-in-element">
+                    <picture><source srcset="royal-hotel-sizzler.webp" type="image/webp"><img src="royal-hotel-sizzler.jpg" alt="Sizzling chicken hot plate" loading="lazy" decoding="async"></picture>
+                    <div class="pub-card-body"><h4>Signature Bites &amp; Bar Platters</h4><p>Sizzlers and pub bites made fresh to order, perfect for sharing.</p></div>
+                </div>
+                <div class="pub-card fade-in-element">
+                    <picture><source srcset="royal-hotel-bar-beer.webp" type="image/webp"><img src="royal-hotel-bar-beer.jpg" alt="Chilled beer at the bar" loading="lazy" decoding="async"></picture>
+                    <div class="pub-card-body"><h4>Chilled Beers &amp; Jugs</h4><p>Cold beers and jugs to enjoy with friends.</p></div>
+                </div>
+                <div class="pub-card fade-in-element">
+                    <picture><source srcset="royal-hotel-bar-drinks.webp" type="image/webp"><img src="royal-hotel-bar-drinks.jpg" alt="Mojitos and cocktails" loading="lazy" decoding="async"></picture>
+                    <div class="pub-card-body"><h4>Mojitos &amp; Shakes</h4><p>Refreshing mojitos, cocktails and milkshakes.</p></div>
+                </div>
+                <div class="pub-card fade-in-element">
+                    <picture><source srcset="royal-hotel-restaurant.webp" type="image/webp"><img src="royal-hotel-restaurant.jpg" alt="Royal Hotel evening seating" loading="lazy" decoding="async"></picture>
+                    <div class="pub-card-body"><h4>Evening Lounge</h4><p>Comfortable seating for a quiet drink or a small get-together. Ask us about timings.</p></div>
+                </div>
+            </div>
+            <div class="pub-actions fade-in-element">
+                <a href="#dining" class="btn btn-outline-gold"><i class="bi bi-journal-text"></i> View Pub Bites Menu</a>
+                <button type="button" class="btn btn-primary" onclick="openWhatsAppPub()"><i class="bi bi-whatsapp"></i> Book a Table on WhatsApp</button>
+            </div>
+            <p class="pub-note">Alcohol is served to guests of legal drinking age only. Please drink responsibly.</p>
+        </div>
+    </section>
+
+    <!-- DINING POLICY -->
+    <div class="dining-policy">
+        <div class="container">
+            <i class="bi bi-info-circle"></i>
+            <p><strong>Dining Policy:</strong> Meals are prepared fresh to order, so please ask our staff for current preparation times. Tell us about any food allergies before ordering. Service charge, if applicable, is confirmed at the restaurant.</p>
+        </div>
+    </div>
 
     <!-- EVENTS & CELEBRATIONS -->
     <div id="events">
@@ -2098,7 +2159,7 @@
 
             <div class="ev-story fade-in-element">
                 <div class="ev-story-img">
-                    <div class="ev-collage"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Candle-lit romantic dinner for two" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=80" alt="Cocktail being poured at the bar" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Warm, moody restaurant interior" loading="lazy" decoding="async"></div>
+                    <div class="ev-collage"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Candle-lit romantic dinner for two" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Warm, moody restaurant interior" loading="lazy" decoding="async"></div>
                     <span class="ev-tag">Date Night</span>
                 </div>
                 <div>
@@ -2229,14 +2290,6 @@
                     </picture>
                     <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                 </div>
-
-                <div class="gallery-item fade-in-element" onclick="openLightbox('royal-hotel-bar-beer.jpg')">
-                    <picture>
-                        <source srcset="royal-hotel-bar-beer.webp" type="image/webp">
-                        <img src="royal-hotel-bar-beer.jpg" alt="Chilled beer and spirits at the bar" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-                </div>
             </div>
         </div>
     </section>
@@ -2268,7 +2321,7 @@
                             <img src="attraction-boi-zone.jpg" alt="Industrial park representative of the Biyagama BOI export processing zone" loading="lazy" decoding="async">
                         </picture>
                     </div>
-                    <p>5-10 mins away. Convenient for business guests & workers.</p>
+                    <p>5-10 mins away. Convenient for business guests.</p>
                 </div>
 
                 <div class="attraction-card fade-in-element">
@@ -2324,7 +2377,7 @@
             <div class="text-center fade-in-element">
                 <span class="badge-budget">Guest Feedback</span>
                 <h2 class="section-title">What Our Guests <span>Say</span></h2>
-                <p class="section-subtitle">Real experiences from travelers, families, and workers who stayed with us.</p>
+                <p class="section-subtitle">Real experiences from travelers, families and business guests who stayed with us.</p>
             </div>
 
             <div class="reviews-grid">
@@ -2505,6 +2558,7 @@
                         <li><a href="#rooms">Rooms & Rates</a></li>
                         <li><a href="#facilities">Facilities</a></li>
                         <li><a href="#dining">Restaurant</a></li>
+                        <li><a href="#pub-bar">Pub &amp; Bar</a></li>
                         <li><a href="#events">Events</a></li>
                     </ul>
                 </div>
@@ -2631,6 +2685,11 @@
         function openWhatsAppEvent(kind) {
             const msg = "Hello Royal Hotel Biyagama! I would like to enquire about " + (kind ? "a " + kind : "hosting an event") + ".";
             window.open("https://wa.me/94765505075?text=" + encodeURIComponent(msg), "_blank");
+        }
+
+        function openWhatsAppPub() {
+            const msg = "Hello Royal Hotel Biyagama! I would like to book a table at the Pub & Bar.";
+            window.open(`https://wa.me/94765505075?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         function openWhatsAppDining() {
