@@ -2485,10 +2485,6 @@
                 <div class="contact-form-box fade-in-element">
                     <h3>Quick Reservation Inquiry</h3>
                     <form id="booking-form">
-                        <input type="hidden" name="_subject" value="New Room Inquiry - Royal Hotel Biyagama">
-                        <input type="hidden" name="_template" value="table">
-                        <input type="hidden" name="_captcha" value="false">
-
                         <div class="form-group">
                             <label>Your Full Name</label>
                             <input type="text" name="name" class="form-control" placeholder="e.g. Kasun Jayasinghe" required>
@@ -2526,7 +2522,7 @@
                         </div>
 
                         <button type="submit" id="booking-submit-btn" class="btn btn-primary btn-block">
-                            <i class="bi bi-send-fill"></i> Submit Room Inquiry
+                            <i class="bi bi-whatsapp"></i> Send Inquiry on WhatsApp
                         </button>
 
                         <p id="booking-form-status" class="form-status"></p>
@@ -2731,39 +2727,36 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // --- 8. FORM SUBMISSION ---
+        // --- 8. RESERVATION FORM (SENDS VIA WHATSAPP) ---
         const bookingForm = document.getElementById('booking-form');
-        const bookingSubmitBtn = document.getElementById('booking-submit-btn');
         const bookingStatus = document.getElementById('booking-form-status');
 
-        bookingForm.addEventListener('submit', async function (e) {
+        bookingForm.addEventListener('submit', function (e) {
             e.preventDefault();
 
-            bookingSubmitBtn.disabled = true;
-            bookingSubmitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Sending...';
-            bookingStatus.style.display = 'none';
+            const data = new FormData(bookingForm);
+            const field = name => (data.get(name) || '').trim();
 
-            try {
-                const response = await fetch('https://formsubmit.co/ajax/royalhotelbiyagama@gmail.com', {
-                    method: 'POST',
-                    headers: { 'Accept': 'application/json' },
-                    body: new FormData(bookingForm)
-                });
+            const lines = [
+                'Hello Royal Hotel Biyagama! I would like to make a reservation inquiry.',
+                '',
+                `*Name:* ${field('name')}`,
+                `*Phone:* ${field('phone')}`,
+                `*Room:* ${field('room')}`,
+                `*Check-in:* ${field('checkin_date')}`,
+                `*Check-out:* ${field('checkout_date')}`
+            ];
+            if (field('message')) lines.push(`*Special requests:* ${field('message')}`);
 
-                if (!response.ok) throw new Error('Request failed');
+            const url = `https://wa.me/94765505075?text=${encodeURIComponent(lines.join('\n'))}`;
 
-                bookingStatus.textContent = "Thank you! Your inquiry has been sent — our front desk team will contact you shortly.";
-                bookingStatus.style.color = '#1EBE5D';
-                bookingStatus.style.display = 'block';
-                bookingForm.reset();
-            } catch (err) {
-                bookingStatus.textContent = "Sorry, something went wrong. Please call us at 011 248 7828 or message us on WhatsApp instead.";
-                bookingStatus.style.color = 'var(--primary-red)';
-                bookingStatus.style.display = 'block';
-            } finally {
-                bookingSubmitBtn.disabled = false;
-                bookingSubmitBtn.innerHTML = '<i class="bi bi-send-fill"></i> Submit Room Inquiry';
-            }
+            // Fall back to the current tab if the browser blocks the new one
+            if (!window.open(url, '_blank')) window.location.href = url;
+
+            // The guest still has to press send in WhatsApp, so keep the form filled in
+            bookingStatus.textContent = 'Your inquiry is ready in WhatsApp. Please press send there to complete it.';
+            bookingStatus.style.color = '#1EBE5D';
+            bookingStatus.style.display = 'block';
         });
     </script>
 </body>
